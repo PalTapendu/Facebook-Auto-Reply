@@ -70,6 +70,7 @@
           <a href="features.html" class="nav-link">Features</a>
           <a href="developer.html" class="nav-link">Developer Docs</a>
           <a href="troubleshooting.html" class="nav-link">Troubleshooting</a>
+          <a href="api-keys.html" class="nav-link">API Keys</a>
         </nav>
 
         <a href="how-to-use.html#getting-started" class="btn-roll btn-roll--sm header-cta">
@@ -583,6 +584,7 @@
           <a href="features.html">Features</a>
           <a href="developer.html">Developer Docs</a>
           <a href="troubleshooting.html">Troubleshooting</a>
+          <a href="api-keys.html">Free API Keys</a>
         </div>
         <div class="footer-col">
           <h4>Wizard Steps</h4>
@@ -658,7 +660,7 @@
           </div>
 
           <div class="laptop-desktop">
-            <!-- SCENE 0: GitHub Download ZIP inside Chrome -->
+            <!-- SCENE 0: GitHub Download ZIP + Real-Time Chrome Download Tray -->
             <div class="os-scene is-active" data-scene="0">
               <div class="os-chrome-win">
                 <div class="osc-tabstrip">
@@ -668,12 +670,17 @@
                 <div class="osc-omnibar">
                   <span class="osc-nav">← → ↻</span>
                   <span class="osc-url">🔒 github.com/PalTapendu/Extension-FaceBook-reply-automation</span>
+                  <div class="osc-ext-toolbar">
+                    <span class="osc-dl-tray" id="idGhDlTray" title="Downloads">⬇<i class="osc-dl-ring"></i></span>
+                  </div>
+                  <div class="osc-load-bar is-done"></div>
                 </div>
                 <div class="osc-gh-body">
                   <div class="osc-gh-main">
                     <div class="osc-gh-head">
                       <strong>PalTapendu / Extension-FaceBook-reply-automation</strong>
                       <span class="osc-gh-badge">Public</span>
+                      <span class="osc-branch-pill is-softblur">⎇ main ▾</span>
                       <div class="osc-code-wrap">
                         <span class="osc-code-btn" id="idBtnCode">&lt;&gt; Code ▾</span>
                         <div class="osc-code-menu" id="idGhMenu">
@@ -683,29 +690,37 @@
                       </div>
                     </div>
                     <div class="osc-gh-list is-softblur">
-                      <div>📁 assets &nbsp;<span>Add sidepanel icons</span></div>
-                      <div>📄 manifest.json &nbsp;<span>MV3 Side Panel manifest</span></div>
-                      <div>📄 sidepanel.html &amp; sidepanel.js</div>
-                      <div>📄 content.js &amp; background.js</div>
+                      <div>📁 assets &nbsp;<span>Add sidepanel icons &amp; manifest assets</span></div>
+                      <div>📄 manifest.json &nbsp;<span>MV3 Side Panel configuration</span></div>
+                      <div>📄 sidepanel.html &amp; sidepanel.js &nbsp;<span>Core UI &amp; AI runner</span></div>
+                      <div>📄 content.js &amp; background.js &nbsp;<span>DOM inspector &amp; tab worker</span></div>
                     </div>
                     <div class="osc-dl-flyout" id="idDlToast">
-                      <span class="osc-dl-ico">✓</span>
-                      <div>
+                      <span class="osc-dl-ico" id="idDlIcon">↓</span>
+                      <div class="osc-dl-info">
                         <strong>Extension-FaceBook-reply-automation-main.zip</strong>
-                        <span>Saved to Downloads (100%)</span>
+                        <span id="idDlStatus">Downloading... 142 KB</span>
+                        <div class="osc-dl-prog"><i id="idDlBar"></i></div>
                       </div>
+                      <span class="osc-dl-open">📁 Folder</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- SCENE 1: Windows File Explorer -> Right Click -> Extract All -> Save Folder -->
+            <!-- SCENE 1: Windows 11 File Explorer -> Right Click -> Extract All -> Progress -> Ready Folder -->
             <div class="os-scene" data-scene="1">
               <div class="os-explorer-win">
                 <div class="ose-titlebar">
                   <span>📁 File Explorer — Downloads</span>
                   <span>— ▢ ×</span>
+                </div>
+                <div class="ose-ribbon is-softblur">
+                  <span>+ New</span>
+                  <span>✂</span>
+                  <span>📋</span>
+                  <span>📂 Extract all</span>
                 </div>
                 <div class="ose-body">
                   <div class="ose-sidebar is-softblur">
@@ -715,21 +730,29 @@
                     <div>📄 Documents</div>
                   </div>
                   <div class="ose-files">
-                    <div class="ose-file is-softblur">📄 invoice-dec.pdf</div>
+                    <div class="ose-cols is-softblur">
+                      <span>Name</span><span>Date modified</span><span>Type</span><span>Size</span>
+                    </div>
+                    <div class="ose-file is-softblur">
+                      <span>📄 invoice-dec.pdf</span><span class="ose-meta">Today</span>
+                    </div>
                     <div class="ose-file is-zip-target" id="idZipTile">
                       <span>🗜️ <b>Extension-FaceBook-reply-automation-main.zip</b></span>
                       <span class="ose-meta">Compressed Folder · 142 KB</span>
                       <div class="ose-ctx-menu" id="idCtxMenu">
                         <div class="ose-ctx-item is-dim">Open</div>
                         <div class="ose-ctx-item is-extract" id="idBtnExtract">📂 Extract All...</div>
-                        <div class="ose-ctx-item is-dim">Copy path</div>
+                        <div class="ose-ctx-item is-dim">Copy as path</div>
+                        <div class="ose-ctx-item is-dim">Properties</div>
                       </div>
                     </div>
                     <div class="ose-file is-extracted-folder" id="idFolderTile">
                       <span>📂 <b>Extension-FaceBook-reply-automation-main</b></span>
                       <span class="ose-meta-ok">Extracted Folder · Contains manifest.json ✓</span>
                     </div>
-                    <div class="ose-file is-softblur">🖼 screenshot-01.png</div>
+                    <div class="ose-file is-softblur">
+                      <span>🖼 screenshot-01.png</span><span class="ose-meta">Yesterday</span>
+                    </div>
                   </div>
                 </div>
 
@@ -739,6 +762,8 @@
                   <div class="ose-ed-body">
                     <span>Files will be extracted to this folder:</span>
                     <div class="ose-ed-path" id="idExtractPath">C:\Users\You\Downloads\Extension-FaceBook-reply-automation-main</div>
+                    <label class="ose-ed-check"><input type="checkbox" checked tabindex="-1" aria-hidden="true"> Show extracted files when complete</label>
+                    <div class="ose-ed-status" id="idExtractStatus">Ready to extract 14 extension files</div>
                     <div class="ose-ed-progress"><i id="idExtractBar"></i></div>
                     <div class="ose-ed-foot">
                       <span class="ose-ed-btn is-primary" id="idBtnDoExtract">Extract</span>
@@ -748,10 +773,10 @@
               </div>
             </div>
 
-            <!-- SCENE 2: Click Chrome Taskbar Icon -> Focus URL -> Type chrome://extensions -->
+            <!-- SCENE 2: Click Chrome Taskbar Icon -> Focus URL -> Autocomplete -> Load -->
             <div class="os-scene" data-scene="2">
               <div class="os-wallpaper-desk">
-                <div class="os-bg-explorer is-softblur">📁 Downloads — Ready</div>
+                <div class="os-bg-explorer is-softblur">📁 Downloads — Extension-FaceBook-reply-automation-main Ready</div>
                 <div class="os-chrome-win os-chrome-dark is-restorable" id="idChromeS2">
                   <div class="osc-tabstrip">
                     <span class="osc-tab is-active">New Tab</span>
@@ -762,22 +787,27 @@
                     <div class="osc-url-input" id="idOmniWrap">
                       <span>🔍</span>
                       <span id="idOmniText"></span><span class="id-omni-caret"></span>
+                      <div class="osc-omni-dropdown" id="idOmniDrop">
+                        <div class="osc-od-row is-hl">🧩 <b>chrome://extensions</b> <span>Chrome Extensions Manager · Press Enter</span></div>
+                        <div class="osc-od-row is-dim">🌐 facebook.com — Social feed</div>
+                      </div>
                     </div>
+                    <div class="osc-load-bar" id="idLoadS2"></div>
                   </div>
                   <div class="osc-newtab-body">
                     <div class="osc-ext-loaded-banner" id="idExtPagePreview">
-                      <span>🧩 Chrome Extensions Manager Loaded</span>
+                      <span>🧩 Loading Chrome Extensions Manager... ✓</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- SCENE 3: Exact Dark Chrome Extensions Page -> Turn ON Developer mode -->
+            <!-- SCENE 3: Dark Chrome Extensions Page (Matches Screenshot) -> Turn ON Developer mode -->
             <div class="os-scene" data-scene="3">
               <div class="os-chrome-win os-chrome-dark">
                 <div class="osc-tabstrip">
-                  <span class="osc-tab is-softblur">GitHub</span>
+                  <span class="osc-tab is-softblur">🐙 PalTapendu/Ex...</span>
                   <span class="osc-tab is-active">🧩 Extensions</span>
                   <span class="osc-tab">+</span>
                 </div>
@@ -786,7 +816,6 @@
                   <span class="osc-url is-dark-url">🌐 Chrome &nbsp;|&nbsp; chrome://extensions</span>
                   <span class="osc-toolbar-icons">🧩</span>
                 </div>
-                <!-- Mirrors Uploaded Chrome Extensions Screenshot -->
                 <div class="cx-shell">
                   <div class="cx-header">
                     <div class="cx-brand">🧩 <span>Extensions</span></div>
@@ -807,25 +836,45 @@
                       <div>Site permissions</div>
                       <div>Keyboard shortcuts</div>
                     </div>
-                    <div class="cx-grid is-softblur">
-                      <div class="cx-card"><b>AdBlock</b><span>Block ads across the web</span></div>
-                      <div class="cx-card"><b>Google Docs Offline</b><span>Edit docs without internet</span></div>
+                    <div class="cx-main-col">
+                      <div class="cx-subhead is-softblur">
+                        <span>All Extensions</span>
+                        <span>Pin new extensions to Toolbar <b class="cx-sub-pill">●</b></span>
+                      </div>
+                      <div class="cx-grid cx-grid--3 is-softblur">
+                        <div class="cx-card"><b>AdBlock</b><span>Block ads across the web</span><div class="cx-fca-foot"><span class="cx-pill-btn">Details</span><span class="cx-pill-btn">Remove</span></div></div>
+                        <div class="cx-card"><b>Google Docs Offline</b><span>Edit docs without internet</span><div class="cx-fca-foot"><span class="cx-pill-btn">Details</span><span class="cx-pill-btn">Remove</span></div></div>
+                        <div class="cx-card"><b>Screen Recorder</b><span>Capture tabs &amp; video</span><div class="cx-fca-foot"><span class="cx-pill-btn">Details</span><span class="cx-pill-btn">Remove</span></div></div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- SCENE 4: Click Load unpacked -> Select Extracted Folder -> Extension Appears -->
+            <!-- SCENE 4: Click Load unpacked -> Select Folder -> Real-Time Card Load -> Pin to Toolbar -->
             <div class="os-scene" data-scene="4">
               <div class="os-chrome-win os-chrome-dark">
                 <div class="osc-omnibar is-dark-omni">
                   <span class="osc-nav">← → ↻</span>
                   <span class="osc-url is-dark-url">🌐 Chrome &nbsp;|&nbsp; chrome://extensions</span>
+                  <div class="osc-ext-toolbar">
+                    <span class="osc-puzzle-btn" id="idS4Puzzle">🧩</span>
+                    <span class="osc-fca-mini-pin" id="idS4ToolbarPin"><img src="assets/img/favicon.svg" alt=""></span>
+                  </div>
+                </div>
+                <div class="osc-puzzle-menu" id="idPuzzleMenu">
+                  <div class="osc-pm-head">Extensions</div>
+                  <div class="osc-pm-row">
+                    <img src="assets/img/favicon.svg" alt="">
+                    <b>FB Comment Assist</b>
+                    <span class="osc-pm-pin" id="idBtnPinAction">📌 Pin</span>
+                  </div>
                 </div>
                 <div class="cx-shell">
                   <div class="cx-header">
                     <div class="cx-brand">🧩 <span>Extensions</span></div>
+                    <div class="cx-search is-softblur">🔍 Search extensions</div>
                     <div class="cx-dev-toggle-wrap">
                       <span>Developer mode</span>
                       <span class="id-toggle-pill is-on"><i></i></span>
@@ -841,13 +890,17 @@
                       <div class="cx-side-active">My extensions</div>
                       <div>Site permissions</div>
                     </div>
-                    <div class="cx-grid">
+                    <div class="cx-grid" style="position:relative;">
+                      <div class="cx-loading-slot" id="idExtLoader">
+                        <span class="id-spinner"></span>
+                        <span>Loading unpacked manifest.json...</span>
+                      </div>
                       <div class="cx-card is-fca-loaded" id="idInstalledCard">
                         <div class="cx-fca-top">
                           <img src="assets/img/favicon.svg" alt="">
                           <div>
                             <b>FB Comment Assist</b>
-                            <span>Side Panel Facebook automation · Ready</span>
+                            <span>Chrome Side Panel auto-reply &amp; DOM Health Check</span>
                           </div>
                         </div>
                         <div class="cx-fca-foot">
@@ -874,7 +927,7 @@
               </div>
             </div>
 
-            <!-- SCENE 5: Open facebook.com -> Click Extension Icon in Toolbar -> Side Panel Opens -->
+            <!-- SCENE 5: Open facebook.com -> Click Pinned Icon -> Side Panel Boots -> Real Extension UI Live -->
             <div class="os-scene" data-scene="5">
               <div class="os-chrome-win os-chrome-dark">
                 <div class="osc-tabstrip">
@@ -894,25 +947,46 @@
                       <img src="assets/img/favicon.svg" alt="">
                     </button>
                   </div>
+                  <div class="osc-load-bar" id="idLoadS5"></div>
                 </div>
                 <div class="os-fb-split">
                   <div class="os-fb-stage">
                     <div class="os-fb-reel-card">
-                      <b>Alex Morgan · Facebook Reels</b>
+                      <div class="os-fb-post-head">
+                        <b>Alex Morgan · Facebook Reels</b>
+                        <span class="os-fb-live-dot">● DOM Connected</span>
+                      </div>
                       <div class="os-fb-video">▶ Reel #42 — Product Breakdown</div>
-                      <div class="os-fb-cmt">@alex_m: Awesome breakdown! 👍</div>
-                      <div class="os-fb-cmt">@sarah_j: Where can I order this?</div>
+                      <div class="os-fb-cmt">
+                        <span>@alex_m: Awesome breakdown! 👍</span>
+                        <span class="os-fb-chip">👍 Liked · Replied ✓</span>
+                      </div>
+                      <div class="os-fb-cmt">
+                        <div class="os-fb-cmt-row">
+                          <span>@sarah_j: Where can I order this?</span>
+                          <span class="os-fb-like-badge" id="idFbLikeBadge">Like</span>
+                        </div>
+                        <div class="os-fb-live-reply" id="idFbLiveReply">↳ FB Page: Check the pinned link in caption ✨</div>
+                      </div>
                     </div>
                   </div>
                   <div class="os-fca-sidepanel" id="idLiveSidePanel">
-                    <div class="os-sp-head">
-                      <img src="assets/img/favicon.svg" alt="">
-                      <b>FB Comment Assist</b>
-                      <span class="os-sp-ready">7/7 Ready</span>
+                    <div class="os-sp-boot" id="idSpBoot">
+                      <span class="id-spinner is-dark"></span>
+                      <b>Loading Extension UI...</b>
+                      <span id="idSpBootText">Scanning Facebook DOM (7/7)...</span>
                     </div>
-                    <div class="os-sp-step">1. Fallback &amp; AI Replies · Loaded ✓</div>
-                    <div class="os-sp-step">2. Health Check · Facebook DOM OK ✓</div>
-                    <div class="os-sp-cta">▶ Start Auto-Reply</div>
+                    <div class="os-sp-real-ui" id="idSpRealUi">
+                      <div class="os-sp-head">
+                        <img src="assets/img/favicon.svg" alt="">
+                        <b>FB Comment Assist</b>
+                        <span class="os-sp-ready">LIVE UI</span>
+                      </div>
+                      <div class="os-sp-shot-frame">
+                        <img src="assets/img/step1-full.png" alt="" class="os-sp-shot is-shown" id="idSpShotSetup">
+                        <img src="assets/img/run-controls-live.png" alt="" class="os-sp-shot" id="idSpShotLive">
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

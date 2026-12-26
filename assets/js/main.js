@@ -116,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <a href="features.html">Features</a>
       <a href="developer.html">Developer Docs</a>
       <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="api-keys.html">API Keys</a>
     `;
     document.body.appendChild(drawer);
 
@@ -1038,6 +1039,51 @@ document.addEventListener('DOMContentLoaded', () => {
     else block.prepend(btn);
   });
 
+  /* 16B. FREE STARTER API KEY COPY BUTTONS */
+  document.querySelectorAll('[data-copy-key]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const key = btn.getAttribute('data-copy-key') || '';
+      const targetId = btn.getAttribute('data-key-target');
+      const codeEl = targetId ? document.getElementById(targetId) : null;
+      if (codeEl && window.getSelection) {
+        const range = document.createRange();
+        range.selectNodeContents(codeEl);
+        const sel = window.getSelection();
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      }
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(key);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = key;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      const prev = btn.textContent;
+      btn.textContent = copied ? 'Copied ✓' : 'Selected ✓';
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        btn.textContent = prev || 'Copy Key';
+        btn.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
+
   /* 17. SETUP MODAL (EXTENSION INSTALL + 5-STEP ANIMATED DEMO) & SCREENSHOT LIGHTBOX MODAL */
   const setupModal = document.getElementById('setupModal');
   const closeSetupBtn = document.getElementById('closeSetupModal');
@@ -1073,7 +1119,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const demoCursor = document.getElementById('idDemoCursor');
     const badgeEl = document.getElementById('idStepBadge');
     const scenes = [...installDemoStage.querySelectorAll('.os-scene')];
-    const stepBtns = [...installDemoStage.querySelectorAll('[data-demo-step]')];
     const stepCards = setupModal ? [...setupModal.querySelectorAll('[data-demo-jump]')] : [];
     const playBtn = document.getElementById('idTogglePlayBtn');
 
@@ -1082,8 +1127,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Step 2 of 6 · Right-Click ZIP → Extract All & Save Folder',
       'Step 3 of 6 · Click Chrome Taskbar Icon & Type chrome://extensions',
       'Step 4 of 6 · Enable Developer Mode (Top-Right)',
-      'Step 5 of 6 · Click Load Unpacked & Select Extracted Folder',
-      'Step 6 of 6 · Open Facebook & Launch FB Comment Assist',
+      'Step 5 of 6 · Load Unpacked Folder & Pin Extension to Toolbar',
+      'Step 6 of 6 · Open Facebook & Run Real-Time Extension Side Panel',
     ];
 
     const moveDemoCursor = (el, click = false) => {
@@ -1101,19 +1146,31 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const resetDemoVisuals = () => {
+      const ghDlTray = document.getElementById('idGhDlTray');
+      ghDlTray?.classList.remove('is-downloading', 'is-done');
       document.getElementById('idGhMenu')?.classList.remove('is-open');
       document.getElementById('idBtnZip')?.classList.remove('is-hl');
       document.getElementById('idDlToast')?.classList.remove('is-shown');
+      document.getElementById('idDlBar')?.classList.remove('is-full');
+      const dlIcon = document.getElementById('idDlIcon');
+      if (dlIcon) dlIcon.textContent = '↓';
+      const dlStatus = document.getElementById('idDlStatus');
+      if (dlStatus) dlStatus.textContent = 'Downloading... 142 KB';
+
       document.getElementById('idCtxMenu')?.classList.remove('is-open');
       document.getElementById('idBtnExtract')?.classList.remove('is-hl');
       document.getElementById('idExtractDialog')?.classList.remove('is-open');
       document.getElementById('idExtractBar')?.classList.remove('is-full');
       document.getElementById('idBtnDoExtract')?.classList.remove('is-hl');
+      const extStatus = document.getElementById('idExtractStatus');
+      if (extStatus) extStatus.textContent = 'Ready to extract 14 extension files';
       document.getElementById('idFolderTile')?.classList.remove('is-done');
       document.getElementById('idTaskChrome')?.classList.remove('is-hl');
       document.getElementById('idTaskExplorer')?.classList.remove('is-hl');
       document.getElementById('idChromeS2')?.classList.remove('is-open');
       document.getElementById('idOmniWrap')?.classList.remove('is-focused');
+      document.getElementById('idOmniDrop')?.classList.remove('is-open');
+      document.getElementById('idLoadS2')?.classList.remove('is-loading', 'is-done');
       const omniTxt = document.getElementById('idOmniText');
       if (omniTxt) omniTxt.textContent = '';
       document.getElementById('idExtPagePreview')?.classList.remove('is-on');
@@ -1123,9 +1180,26 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('idBtnLoadUnpacked')?.classList.remove('is-hl');
       document.getElementById('idFolderPicker')?.classList.remove('is-open');
       document.getElementById('idBtnSelectFolder')?.classList.remove('is-hl');
+      document.getElementById('idExtLoader')?.classList.remove('is-shown');
       document.getElementById('idInstalledCard')?.classList.remove('is-on');
+      document.getElementById('idPuzzleMenu')?.classList.remove('is-open');
+      document.getElementById('idBtnPinAction')?.classList.remove('is-hl');
+      document.getElementById('idS4ToolbarPin')?.classList.remove('is-pinned');
+      document.getElementById('idLoadS5')?.classList.remove('is-loading', 'is-done');
       document.getElementById('idBtnPinLaunch')?.classList.remove('is-hl');
       document.getElementById('idLiveSidePanel')?.classList.remove('is-open');
+      document.getElementById('idSpBoot')?.classList.remove('is-hidden');
+      const bootTxt = document.getElementById('idSpBootText');
+      if (bootTxt) bootTxt.textContent = 'Scanning Facebook DOM (7/7)...';
+      document.getElementById('idSpRealUi')?.classList.remove('is-shown');
+      document.getElementById('idSpShotSetup')?.classList.add('is-shown');
+      document.getElementById('idSpShotLive')?.classList.remove('is-shown');
+      const fbLike = document.getElementById('idFbLikeBadge');
+      if (fbLike) {
+        fbLike.classList.remove('is-liked');
+        fbLike.textContent = 'Like';
+      }
+      document.getElementById('idFbLiveReply')?.classList.remove('is-shown');
     };
 
     const typeString = (targetEl, text, onDone) => {
@@ -1134,7 +1208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (demoPaused || !setupModal?.classList.contains('open')) return;
         i += 1;
         if (targetEl) targetEl.textContent = text.slice(0, i);
-        if (i < text.length) demoTypeTimer = setTimeout(tick, 48);
+        if (i < text.length) demoTypeTimer = setTimeout(tick, 44);
         else if (onDone) onDone();
       };
       tick();
@@ -1145,7 +1219,6 @@ document.addEventListener('DOMContentLoaded', () => {
       demoStep = step % 6;
       resetDemoVisuals();
       scenes.forEach((s, i) => s.classList.toggle('is-active', i === demoStep));
-      stepBtns.forEach((b, i) => b.classList.toggle('active', i === demoStep));
       stepCards.forEach((c, i) => c.classList.toggle('is-active', i === demoStep));
       if (badgeEl) badgeEl.textContent = badgeTitles[demoStep];
 
@@ -1156,56 +1229,98 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       if (prefersReduced) {
-        if (demoStep === 0) { document.getElementById('idGhMenu')?.classList.add('is-open'); document.getElementById('idDlToast')?.classList.add('is-shown'); }
+        if (demoStep === 0) {
+          document.getElementById('idGhMenu')?.classList.add('is-open');
+          document.getElementById('idDlToast')?.classList.add('is-shown');
+          document.getElementById('idDlBar')?.classList.add('is-full');
+          document.getElementById('idGhDlTray')?.classList.add('is-done');
+        }
         if (demoStep === 1) { document.getElementById('idFolderTile')?.classList.add('is-done'); }
-        if (demoStep === 2) { document.getElementById('idChromeS2')?.classList.add('is-open'); const t = document.getElementById('idOmniText'); if (t) t.textContent = 'chrome://extensions'; document.getElementById('idExtPagePreview')?.classList.add('is-on'); }
-        if (demoStep === 3) { document.getElementById('idDevToggle')?.classList.add('is-on'); document.getElementById('idDevToolbar')?.classList.add('is-on'); }
-        if (demoStep === 4) { document.getElementById('idInstalledCard')?.classList.add('is-on'); }
-        if (demoStep === 5) { document.getElementById('idLiveSidePanel')?.classList.add('is-open'); }
+        if (demoStep === 2) {
+          document.getElementById('idChromeS2')?.classList.add('is-open');
+          const t = document.getElementById('idOmniText');
+          if (t) t.textContent = 'chrome://extensions';
+          document.getElementById('idOmniDrop')?.classList.add('is-open');
+          document.getElementById('idExtPagePreview')?.classList.add('is-on');
+        }
+        if (demoStep === 3) {
+          document.getElementById('idDevToggle')?.classList.add('is-on');
+          document.getElementById('idDevToolbar')?.classList.add('is-on');
+        }
+        if (demoStep === 4) {
+          document.getElementById('idInstalledCard')?.classList.add('is-on');
+          document.getElementById('idS4ToolbarPin')?.classList.add('is-pinned');
+        }
+        if (demoStep === 5) {
+          document.getElementById('idLiveSidePanel')?.classList.add('is-open');
+          document.getElementById('idSpBoot')?.classList.add('is-hidden');
+          document.getElementById('idSpRealUi')?.classList.add('is-shown');
+          document.getElementById('idFbLikeBadge')?.classList.add('is-liked');
+          document.getElementById('idFbLiveReply')?.classList.add('is-shown');
+        }
         return;
       }
 
       if (demoStep === 0) {
-        // Scene 0: GitHub repo -> click <> Code -> click Download ZIP -> saved toast
-        schedule(340, () => {
+        // Scene 0: GitHub repo -> <> Code -> Download ZIP -> Chrome Download Progress -> Complete
+        schedule(320, () => {
           moveDemoCursor(document.getElementById('idBtnCode'), true);
-          schedule(520, () => {
+          schedule(480, () => {
             document.getElementById('idGhMenu')?.classList.add('is-open');
-            schedule(460, () => {
+            schedule(420, () => {
               const zipBtn = document.getElementById('idBtnZip');
               zipBtn?.classList.add('is-hl');
               moveDemoCursor(zipBtn, true);
-              schedule(520, () => {
+              schedule(440, () => {
+                document.getElementById('idGhMenu')?.classList.remove('is-open');
+                document.getElementById('idGhDlTray')?.classList.add('is-downloading');
                 document.getElementById('idDlToast')?.classList.add('is-shown');
-                schedule(1600, () => startInstallScene(1));
+                schedule(220, () => {
+                  document.getElementById('idDlBar')?.classList.add('is-full');
+                  schedule(620, () => {
+                    const tray = document.getElementById('idGhDlTray');
+                    tray?.classList.remove('is-downloading');
+                    tray?.classList.add('is-done');
+                    const dlIco = document.getElementById('idDlIcon');
+                    if (dlIco) dlIco.textContent = '✓';
+                    const dlSt = document.getElementById('idDlStatus');
+                    if (dlSt) dlSt.textContent = 'Saved to Downloads · 142 KB (Done)';
+                    schedule(1250, () => startInstallScene(1));
+                  });
+                });
               });
             });
           });
         });
       } else if (demoStep === 1) {
-        // Scene 1: Windows File Explorer -> Right-Click ZIP -> Extract All... -> Wizard Save Folder
+        // Scene 1: Windows File Explorer -> Right-Click ZIP -> Extract All... -> Extracting Progress -> Ready Folder
         document.getElementById('idTaskExplorer')?.classList.add('is-hl');
-        schedule(340, () => {
+        schedule(320, () => {
           moveDemoCursor(document.getElementById('idZipTile'), true);
-          schedule(500, () => {
+          schedule(460, () => {
             document.getElementById('idCtxMenu')?.classList.add('is-open');
-            schedule(460, () => {
+            schedule(440, () => {
               const extBtn = document.getElementById('idBtnExtract');
               extBtn?.classList.add('is-hl');
               moveDemoCursor(extBtn, true);
-              schedule(520, () => {
+              schedule(460, () => {
                 document.getElementById('idCtxMenu')?.classList.remove('is-open');
                 document.getElementById('idExtractDialog')?.classList.add('is-open');
-                schedule(480, () => {
+                schedule(440, () => {
                   const doBtn = document.getElementById('idBtnDoExtract');
                   doBtn?.classList.add('is-hl');
                   moveDemoCursor(doBtn, true);
-                  schedule(420, () => {
+                  schedule(380, () => {
+                    const st = document.getElementById('idExtractStatus');
+                    if (st) st.textContent = 'Extracting manifest.json & sidepanel.js...';
                     document.getElementById('idExtractBar')?.classList.add('is-full');
                     schedule(680, () => {
-                      document.getElementById('idExtractDialog')?.classList.remove('is-open');
-                      document.getElementById('idFolderTile')?.classList.add('is-done');
-                      schedule(1400, () => startInstallScene(2));
+                      if (st) st.textContent = 'Extracted 14 files · 100% Complete ✓';
+                      schedule(360, () => {
+                        document.getElementById('idExtractDialog')?.classList.remove('is-open');
+                        document.getElementById('idFolderTile')?.classList.add('is-done');
+                        schedule(1250, () => startInstallScene(2));
+                      });
                     });
                   });
                 });
@@ -1214,22 +1329,26 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         });
       } else if (demoStep === 2) {
-        // Scene 2: Click Chrome taskbar icon -> Focus address bar -> Type chrome://extensions -> Load
+        // Scene 2: Click Chrome Taskbar -> Focus URL -> Autocomplete + Page Load Sweep
         const taskChrome = document.getElementById('idTaskChrome');
-        schedule(320, () => {
+        schedule(300, () => {
           taskChrome?.classList.add('is-hl');
           moveDemoCursor(taskChrome, true);
-          schedule(540, () => {
+          schedule(500, () => {
             document.getElementById('idChromeS2')?.classList.add('is-open');
-            schedule(480, () => {
+            schedule(420, () => {
               const omni = document.getElementById('idOmniWrap');
               moveDemoCursor(omni, true);
-              schedule(460, () => {
+              schedule(400, () => {
                 omni?.classList.add('is-focused');
+                document.getElementById('idOmniDrop')?.classList.add('is-open');
                 typeString(document.getElementById('idOmniText'), 'chrome://extensions', () => {
-                  schedule(340, () => {
+                  document.getElementById('idLoadS2')?.classList.add('is-loading');
+                  schedule(420, () => {
+                    document.getElementById('idOmniDrop')?.classList.remove('is-open');
+                    document.getElementById('idLoadS2')?.classList.add('is-done');
                     document.getElementById('idExtPagePreview')?.classList.add('is-on');
-                    schedule(1250, () => startInstallScene(3));
+                    schedule(950, () => startInstallScene(3));
                   });
                 });
               });
@@ -1242,64 +1361,95 @@ document.addEventListener('DOMContentLoaded', () => {
         schedule(360, () => {
           const tgl = document.getElementById('idDevToggle');
           moveDemoCursor(tgl, true);
-          schedule(520, () => {
+          schedule(500, () => {
             tgl?.classList.add('is-on');
             document.getElementById('idDevToolbar')?.classList.add('is-on');
-            schedule(520, () => {
+            schedule(480, () => {
               document.getElementById('idS3LoadBtn')?.classList.add('is-hl');
-              schedule(1450, () => startInstallScene(4));
+              schedule(1250, () => startInstallScene(4));
             });
           });
         });
       } else if (demoStep === 4) {
-        // Scene 4: Click Load unpacked -> Folder Picker Select -> Extension Loaded card appears
+        // Scene 4: Load unpacked -> Folder Picker -> Extension Loader -> Card Loaded -> Pin to Toolbar
         document.getElementById('idTaskChrome')?.classList.add('is-hl');
-        schedule(320, () => {
+        schedule(300, () => {
           const loadBtn = document.getElementById('idBtnLoadUnpacked');
           loadBtn?.classList.add('is-hl');
           moveDemoCursor(loadBtn, true);
-          schedule(560, () => {
+          schedule(500, () => {
             document.getElementById('idFolderPicker')?.classList.add('is-open');
-            schedule(520, () => {
+            schedule(480, () => {
               const selBtn = document.getElementById('idBtnSelectFolder');
               selBtn?.classList.add('is-hl');
               moveDemoCursor(selBtn, true);
-              schedule(560, () => {
+              schedule(480, () => {
                 document.getElementById('idFolderPicker')?.classList.remove('is-open');
-                document.getElementById('idInstalledCard')?.classList.add('is-on');
-                schedule(1650, () => startInstallScene(5));
+                document.getElementById('idExtLoader')?.classList.add('is-shown');
+                schedule(520, () => {
+                  document.getElementById('idExtLoader')?.classList.remove('is-shown');
+                  document.getElementById('idInstalledCard')?.classList.add('is-on');
+                  schedule(460, () => {
+                    moveDemoCursor(document.getElementById('idS4Puzzle'), true);
+                    schedule(420, () => {
+                      document.getElementById('idPuzzleMenu')?.classList.add('is-open');
+                      const pinAction = document.getElementById('idBtnPinAction');
+                      schedule(360, () => {
+                        pinAction?.classList.add('is-hl');
+                        moveDemoCursor(pinAction, true);
+                        schedule(420, () => {
+                          document.getElementById('idPuzzleMenu')?.classList.remove('is-open');
+                          document.getElementById('idS4ToolbarPin')?.classList.add('is-pinned');
+                          schedule(1100, () => startInstallScene(5));
+                        });
+                      });
+                    });
+                  });
+                });
               });
             });
           });
         });
       } else {
-        // Scene 5: Open facebook.com -> Click Extension Toolbar Icon -> Side Panel opens beside Reels
+        // Scene 5: Open facebook.com -> Page Load Sweep -> Click Pinned Icon -> Side Panel Boots -> Real Extension UI Live
         document.getElementById('idTaskChrome')?.classList.add('is-hl');
         const fbTxt = document.getElementById('idFbUrlText');
         if (fbTxt) fbTxt.textContent = '';
-        schedule(320, () => {
+        schedule(260, () => {
+          document.getElementById('idLoadS5')?.classList.add('is-loading');
           typeString(fbTxt, 'facebook.com', () => {
-            schedule(360, () => {
+            document.getElementById('idLoadS5')?.classList.add('is-done');
+            schedule(280, () => {
               const pinBtn = document.getElementById('idBtnPinLaunch');
               pinBtn?.classList.add('is-hl');
               moveDemoCursor(pinBtn, true);
-              schedule(540, () => {
+              schedule(480, () => {
                 document.getElementById('idLiveSidePanel')?.classList.add('is-open');
-                schedule(2400, () => startInstallScene(0));
+                schedule(520, () => {
+                  const bootTxt = document.getElementById('idSpBootText');
+                  if (bootTxt) bootTxt.textContent = '✓ 7/7 Health Check Passed';
+                  schedule(420, () => {
+                    document.getElementById('idSpBoot')?.classList.add('is-hidden');
+                    document.getElementById('idSpRealUi')?.classList.add('is-shown');
+                    schedule(1150, () => {
+                      document.getElementById('idSpShotSetup')?.classList.remove('is-shown');
+                      document.getElementById('idSpShotLive')?.classList.add('is-shown');
+                      const fbLike = document.getElementById('idFbLikeBadge');
+                      if (fbLike) {
+                        fbLike.classList.add('is-liked');
+                        fbLike.textContent = '👍 Liked';
+                      }
+                      document.getElementById('idFbLiveReply')?.classList.add('is-shown');
+                      schedule(2200, () => startInstallScene(0));
+                    });
+                  });
+                });
               });
             });
           });
         });
       }
     };
-
-    stepBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        demoPaused = false;
-        if (playBtn) playBtn.textContent = '‖ Pause Demo';
-        startInstallScene(+(b.dataset.demoStep || 0));
-      });
-    });
 
     stepCards.forEach((c) => {
       c.addEventListener('click', () => {
