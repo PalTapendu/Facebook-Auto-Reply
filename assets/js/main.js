@@ -1038,18 +1038,307 @@ document.addEventListener('DOMContentLoaded', () => {
     else block.prepend(btn);
   });
 
-  /* 17. SETUP MODAL & SCREENSHOT LIGHTBOX MODAL */
+  /* 17. SETUP MODAL (EXTENSION INSTALL + 5-STEP ANIMATED DEMO) & SCREENSHOT LIGHTBOX MODAL */
   const setupModal = document.getElementById('setupModal');
   const closeSetupBtn = document.getElementById('closeSetupModal');
+  const copyExtUrlBtn = document.getElementById('copyExtUrlBtn');
+  const installDemoStage = document.getElementById('installDemoStage');
+
+  let demoStep = 0;
+  let demoPaused = false;
+  let demoTimer = 0;
+  let demoTypeTimer = 0;
+
+  const stopInstallDemo = () => {
+    clearTimeout(demoTimer);
+    clearTimeout(demoTypeTimer);
+  };
+
+  if (copyExtUrlBtn) {
+    copyExtUrlBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('chrome://extensions');
+        copyExtUrlBtn.textContent = 'Copied chrome://extensions ✓';
+      } catch {
+        copyExtUrlBtn.textContent = 'Type: chrome://extensions';
+      }
+      setTimeout(() => { copyExtUrlBtn.textContent = 'Copy chrome://extensions'; }, 2000);
+    });
+  }
+
+  let startInstallScene = () => {};
+
+  if (installDemoStage) {
+    const screenBox = installDemoStage.querySelector('.laptop-screen-16x9');
+    const demoCursor = document.getElementById('idDemoCursor');
+    const badgeEl = document.getElementById('idStepBadge');
+    const scenes = [...installDemoStage.querySelectorAll('.os-scene')];
+    const stepBtns = [...installDemoStage.querySelectorAll('[data-demo-step]')];
+    const stepCards = setupModal ? [...setupModal.querySelectorAll('[data-demo-jump]')] : [];
+    const playBtn = document.getElementById('idTogglePlayBtn');
+
+    const badgeTitles = [
+      'Step 1 of 6 · Download Repo ZIP on GitHub',
+      'Step 2 of 6 · Right-Click ZIP → Extract All & Save Folder',
+      'Step 3 of 6 · Click Chrome Taskbar Icon & Type chrome://extensions',
+      'Step 4 of 6 · Enable Developer Mode (Top-Right)',
+      'Step 5 of 6 · Click Load Unpacked & Select Extracted Folder',
+      'Step 6 of 6 · Open Facebook & Launch FB Comment Assist',
+    ];
+
+    const moveDemoCursor = (el, click = false) => {
+      if (!demoCursor || !screenBox || !el) return;
+      const cr = screenBox.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (cr.width < 10 || er.width < 1) return;
+      demoCursor.classList.add('is-visible');
+      demoCursor.style.left = `${(er.left - cr.left + er.width * 0.60).toFixed(1)}px`;
+      demoCursor.style.top = `${(er.top - cr.top + er.height * 0.56).toFixed(1)}px`;
+      if (click) {
+        setTimeout(() => demoCursor.classList.add('is-clicking'), 230);
+        setTimeout(() => demoCursor.classList.remove('is-clicking'), 420);
+      }
+    };
+
+    const resetDemoVisuals = () => {
+      document.getElementById('idGhMenu')?.classList.remove('is-open');
+      document.getElementById('idBtnZip')?.classList.remove('is-hl');
+      document.getElementById('idDlToast')?.classList.remove('is-shown');
+      document.getElementById('idCtxMenu')?.classList.remove('is-open');
+      document.getElementById('idBtnExtract')?.classList.remove('is-hl');
+      document.getElementById('idExtractDialog')?.classList.remove('is-open');
+      document.getElementById('idExtractBar')?.classList.remove('is-full');
+      document.getElementById('idBtnDoExtract')?.classList.remove('is-hl');
+      document.getElementById('idFolderTile')?.classList.remove('is-done');
+      document.getElementById('idTaskChrome')?.classList.remove('is-hl');
+      document.getElementById('idTaskExplorer')?.classList.remove('is-hl');
+      document.getElementById('idChromeS2')?.classList.remove('is-open');
+      document.getElementById('idOmniWrap')?.classList.remove('is-focused');
+      const omniTxt = document.getElementById('idOmniText');
+      if (omniTxt) omniTxt.textContent = '';
+      document.getElementById('idExtPagePreview')?.classList.remove('is-on');
+      document.getElementById('idDevToggle')?.classList.remove('is-on');
+      document.getElementById('idDevToolbar')?.classList.remove('is-on');
+      document.getElementById('idS3LoadBtn')?.classList.remove('is-hl');
+      document.getElementById('idBtnLoadUnpacked')?.classList.remove('is-hl');
+      document.getElementById('idFolderPicker')?.classList.remove('is-open');
+      document.getElementById('idBtnSelectFolder')?.classList.remove('is-hl');
+      document.getElementById('idInstalledCard')?.classList.remove('is-on');
+      document.getElementById('idBtnPinLaunch')?.classList.remove('is-hl');
+      document.getElementById('idLiveSidePanel')?.classList.remove('is-open');
+    };
+
+    const typeString = (targetEl, text, onDone) => {
+      let i = 0;
+      const tick = () => {
+        if (demoPaused || !setupModal?.classList.contains('open')) return;
+        i += 1;
+        if (targetEl) targetEl.textContent = text.slice(0, i);
+        if (i < text.length) demoTypeTimer = setTimeout(tick, 48);
+        else if (onDone) onDone();
+      };
+      tick();
+    };
+
+    startInstallScene = (step) => {
+      stopInstallDemo();
+      demoStep = step % 6;
+      resetDemoVisuals();
+      scenes.forEach((s, i) => s.classList.toggle('is-active', i === demoStep));
+      stepBtns.forEach((b, i) => b.classList.toggle('active', i === demoStep));
+      stepCards.forEach((c, i) => c.classList.toggle('is-active', i === demoStep));
+      if (badgeEl) badgeEl.textContent = badgeTitles[demoStep];
+
+      const schedule = (ms, fn) => {
+        demoTimer = setTimeout(() => {
+          if (!demoPaused && setupModal?.classList.contains('open')) fn();
+        }, ms);
+      };
+
+      if (prefersReduced) {
+        if (demoStep === 0) { document.getElementById('idGhMenu')?.classList.add('is-open'); document.getElementById('idDlToast')?.classList.add('is-shown'); }
+        if (demoStep === 1) { document.getElementById('idFolderTile')?.classList.add('is-done'); }
+        if (demoStep === 2) { document.getElementById('idChromeS2')?.classList.add('is-open'); const t = document.getElementById('idOmniText'); if (t) t.textContent = 'chrome://extensions'; document.getElementById('idExtPagePreview')?.classList.add('is-on'); }
+        if (demoStep === 3) { document.getElementById('idDevToggle')?.classList.add('is-on'); document.getElementById('idDevToolbar')?.classList.add('is-on'); }
+        if (demoStep === 4) { document.getElementById('idInstalledCard')?.classList.add('is-on'); }
+        if (demoStep === 5) { document.getElementById('idLiveSidePanel')?.classList.add('is-open'); }
+        return;
+      }
+
+      if (demoStep === 0) {
+        // Scene 0: GitHub repo -> click <> Code -> click Download ZIP -> saved toast
+        schedule(340, () => {
+          moveDemoCursor(document.getElementById('idBtnCode'), true);
+          schedule(520, () => {
+            document.getElementById('idGhMenu')?.classList.add('is-open');
+            schedule(460, () => {
+              const zipBtn = document.getElementById('idBtnZip');
+              zipBtn?.classList.add('is-hl');
+              moveDemoCursor(zipBtn, true);
+              schedule(520, () => {
+                document.getElementById('idDlToast')?.classList.add('is-shown');
+                schedule(1600, () => startInstallScene(1));
+              });
+            });
+          });
+        });
+      } else if (demoStep === 1) {
+        // Scene 1: Windows File Explorer -> Right-Click ZIP -> Extract All... -> Wizard Save Folder
+        document.getElementById('idTaskExplorer')?.classList.add('is-hl');
+        schedule(340, () => {
+          moveDemoCursor(document.getElementById('idZipTile'), true);
+          schedule(500, () => {
+            document.getElementById('idCtxMenu')?.classList.add('is-open');
+            schedule(460, () => {
+              const extBtn = document.getElementById('idBtnExtract');
+              extBtn?.classList.add('is-hl');
+              moveDemoCursor(extBtn, true);
+              schedule(520, () => {
+                document.getElementById('idCtxMenu')?.classList.remove('is-open');
+                document.getElementById('idExtractDialog')?.classList.add('is-open');
+                schedule(480, () => {
+                  const doBtn = document.getElementById('idBtnDoExtract');
+                  doBtn?.classList.add('is-hl');
+                  moveDemoCursor(doBtn, true);
+                  schedule(420, () => {
+                    document.getElementById('idExtractBar')?.classList.add('is-full');
+                    schedule(680, () => {
+                      document.getElementById('idExtractDialog')?.classList.remove('is-open');
+                      document.getElementById('idFolderTile')?.classList.add('is-done');
+                      schedule(1400, () => startInstallScene(2));
+                    });
+                  });
+                });
+              });
+            });
+          });
+        });
+      } else if (demoStep === 2) {
+        // Scene 2: Click Chrome taskbar icon -> Focus address bar -> Type chrome://extensions -> Load
+        const taskChrome = document.getElementById('idTaskChrome');
+        schedule(320, () => {
+          taskChrome?.classList.add('is-hl');
+          moveDemoCursor(taskChrome, true);
+          schedule(540, () => {
+            document.getElementById('idChromeS2')?.classList.add('is-open');
+            schedule(480, () => {
+              const omni = document.getElementById('idOmniWrap');
+              moveDemoCursor(omni, true);
+              schedule(460, () => {
+                omni?.classList.add('is-focused');
+                typeString(document.getElementById('idOmniText'), 'chrome://extensions', () => {
+                  schedule(340, () => {
+                    document.getElementById('idExtPagePreview')?.classList.add('is-on');
+                    schedule(1250, () => startInstallScene(3));
+                  });
+                });
+              });
+            });
+          });
+        });
+      } else if (demoStep === 3) {
+        // Scene 3: Dark Chrome Extensions -> Flip Developer Mode ON -> Reveals Load unpacked toolbar
+        document.getElementById('idTaskChrome')?.classList.add('is-hl');
+        schedule(360, () => {
+          const tgl = document.getElementById('idDevToggle');
+          moveDemoCursor(tgl, true);
+          schedule(520, () => {
+            tgl?.classList.add('is-on');
+            document.getElementById('idDevToolbar')?.classList.add('is-on');
+            schedule(520, () => {
+              document.getElementById('idS3LoadBtn')?.classList.add('is-hl');
+              schedule(1450, () => startInstallScene(4));
+            });
+          });
+        });
+      } else if (demoStep === 4) {
+        // Scene 4: Click Load unpacked -> Folder Picker Select -> Extension Loaded card appears
+        document.getElementById('idTaskChrome')?.classList.add('is-hl');
+        schedule(320, () => {
+          const loadBtn = document.getElementById('idBtnLoadUnpacked');
+          loadBtn?.classList.add('is-hl');
+          moveDemoCursor(loadBtn, true);
+          schedule(560, () => {
+            document.getElementById('idFolderPicker')?.classList.add('is-open');
+            schedule(520, () => {
+              const selBtn = document.getElementById('idBtnSelectFolder');
+              selBtn?.classList.add('is-hl');
+              moveDemoCursor(selBtn, true);
+              schedule(560, () => {
+                document.getElementById('idFolderPicker')?.classList.remove('is-open');
+                document.getElementById('idInstalledCard')?.classList.add('is-on');
+                schedule(1650, () => startInstallScene(5));
+              });
+            });
+          });
+        });
+      } else {
+        // Scene 5: Open facebook.com -> Click Extension Toolbar Icon -> Side Panel opens beside Reels
+        document.getElementById('idTaskChrome')?.classList.add('is-hl');
+        const fbTxt = document.getElementById('idFbUrlText');
+        if (fbTxt) fbTxt.textContent = '';
+        schedule(320, () => {
+          typeString(fbTxt, 'facebook.com', () => {
+            schedule(360, () => {
+              const pinBtn = document.getElementById('idBtnPinLaunch');
+              pinBtn?.classList.add('is-hl');
+              moveDemoCursor(pinBtn, true);
+              schedule(540, () => {
+                document.getElementById('idLiveSidePanel')?.classList.add('is-open');
+                schedule(2400, () => startInstallScene(0));
+              });
+            });
+          });
+        });
+      }
+    };
+
+    stepBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        demoPaused = false;
+        if (playBtn) playBtn.textContent = '‖ Pause Demo';
+        startInstallScene(+(b.dataset.demoStep || 0));
+      });
+    });
+
+    stepCards.forEach((c) => {
+      c.addEventListener('click', () => {
+        demoPaused = false;
+        if (playBtn) playBtn.textContent = '‖ Pause Demo';
+        startInstallScene(+(c.dataset.demoJump || 0));
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        demoPaused = !demoPaused;
+        playBtn.textContent = demoPaused ? '▶ Play Demo' : '‖ Pause Demo';
+        if (!demoPaused) startInstallScene(demoStep);
+        else stopInstallDemo();
+      });
+    }
+  }
+
   document.querySelectorAll('[data-open-setup], #openSetupModal').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (setupModal) setupModal.classList.add('open');
+      if (!setupModal) return;
+      setupModal.classList.add('open');
+      demoPaused = false;
+      const playBtn = document.getElementById('idTogglePlayBtn');
+      if (playBtn) playBtn.textContent = '‖ Pause Demo';
+      setTimeout(() => startInstallScene(0), 120);
     });
   });
+
+  const closeSetupModal = () => {
+    if (setupModal) setupModal.classList.remove('open');
+    stopInstallDemo();
+  };
+
   if (closeSetupBtn && setupModal) {
-    closeSetupBtn.addEventListener('click', () => setupModal.classList.remove('open'));
+    closeSetupBtn.addEventListener('click', closeSetupModal);
     setupModal.addEventListener('click', (e) => {
-      if (e.target === setupModal) setupModal.classList.remove('open');
+      if (e.target === setupModal) closeSetupModal();
     });
   }
 
@@ -1110,7 +1399,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (setupModal) setupModal.classList.remove('open');
+      closeSetupModal();
       if (lightbox) lightbox.classList.remove('open');
       if (dropdown) {
         dropdown.classList.remove('open');
