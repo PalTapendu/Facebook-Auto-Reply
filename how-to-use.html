@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Use — FB Comment Assist</title>
+  <meta name="description"
+    content="Step-by-step illustrated guide for FB Comment Assist — setup, 3-step wizard, AI provider configuration, Health Check, and Activity Log.">
+  <meta name="theme-color" content="#EFEDE6">
+  <meta property="og:title" content="How to Use — FB Comment Assist">
+  <meta property="og:description" content="Illustrated step-by-step user manual for FB Comment Assist in Chrome Side Panel.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.appear,.line-inner,.reveal,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;}</style></noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+          <span>FB Comment Assist</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="nav-dropdown active">
+            <button type="button" aria-expanded="false">How to Use <span class="chev"></span></button>
+            <div class="mega-menu">
+              <a class="mega-item" href="how-to-use.html#getting-started"><span
+                  class="mega-item-icon">▸</span><span><span class="mega-item-title">Getting Started</span><span
+                    class="mega-item-desc">Install, risk disclaimer, first run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#top-bar"><span class="mega-item-icon">⛭</span><span><span
+                    class="mega-item-title">Top Bar</span><span class="mega-item-desc">Background mode, API Setup,
+                    Health Check, theme</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step1-replies"><span class="mega-item-icon">1</span><span><span
+                    class="mega-item-title">Step 1 — Replies</span><span class="mega-item-desc">Default replies,
+                    signature, keyword rules, reel scope</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step2-filter"><span class="mega-item-icon">2</span><span><span
+                    class="mega-item-title">Step 2 — Filter &amp; Rules</span><span class="mega-item-desc">Comment
+                    filter, skip condition, action type</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step3-run"><span class="mega-item-icon">3</span><span><span
+                    class="mega-item-title">Step 3 — Run Settings</span><span class="mega-item-desc">Action limit,
+                    delay, live run controls</span></span></a>
+              <a class="mega-item" href="how-to-use.html#ai-settings"><span class="mega-item-icon">✦</span><span><span
+                    class="mega-item-title">Connect AI Provider</span><span class="mega-item-desc">API key, Reply Type,
+                    Advanced settings, Preview</span></span></a>
+              <a class="mega-item" href="how-to-use.html#health-check"><span class="mega-item-icon">✓</span><span><span
+                    class="mega-item-title">Health Check</span><span class="mega-item-desc">Verify the page before you
+                    commit to a run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#activity-log"><span class="mega-item-icon">☰</span><span><span
+                    class="mega-item-title">Activity Log &amp; History</span><span class="mega-item-desc">Reading a run,
+                    notifications, CSV export</span></span></a>
+            </div>
+          </div>
+          <a href="features.html" class="nav-link">Features</a>
+          <a href="developer.html" class="nav-link">Developer Docs</a>
+          <a href="troubleshooting.html" class="nav-link">Troubleshooting</a>
+        </nav>
+        <a href="#getting-started" class="btn-roll btn-roll--sm header-cta">
+          <span class="btn-roll__text">
+            <span class="btn-roll__label">Get Started</span>
+            <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Get Started</span>
+          </span>
+          <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">↗</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <section class="page-hero with-border">
+    <div class="wrap">
+      <div class="eyebrow appear" style="--d:40ms" data-scramble>User Manual · Step-by-Step</div>
+      <h1><span class="line-mask"><span class="line-inner" style="--d:110ms">Simple Illustrated <em class="hero-em">User
+              Manual</em></span></span></h1>
+      <p class="appear" style="--d:220ms">Learn how to load the Chrome Side Panel, configure the 3-step wizard, connect
+        optional AI replies, and verify
+        Facebook before starting a run.</p>
+
+      <div class="quick-map">
+        <a href="#getting-started" class="quick-map-card">
+          <span class="quick-map-num">01</span>
+          <span><span class="quick-map-title">Install &amp; Open Panel</span><span class="quick-map-desc">Load in
+              Chrome, open a Reel or Post, accept disclaimer once.</span></span>
+        </a>
+        <a href="#step1-replies" class="quick-map-card">
+          <span class="quick-map-num">02</span>
+          <span><span class="quick-map-title">Complete 3-Step Wizard</span><span class="quick-map-desc">Set fallback
+              replies, keyword rules, skip rules, and safe delay.</span></span>
+        </a>
+        <a href="#health-check" class="quick-map-card">
+          <span class="quick-map-num">03</span>
+          <span><span class="quick-map-title">Verify &amp; Dry Run</span><span class="quick-map-desc">Run 1-click Health
+              Check and preview decisions in the Activity Log.</span></span>
+        </a>
+      </div>
+
+      <div class="filter-bar compact">
+        <span style="font-size:13.5px; color:var(--text-dim);">Tip: Click any Side Panel screenshot below to inspect
+          highlighted areas full-size.</span>
+        <input type="search" class="filter-search" id="guideSearch"
+          placeholder="Search guide (e.g. keyword, Groq, delay, log)..." aria-label="Search user manual">
+      </div>
+    </div>
+  </section>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Guide Sections">
+      <button type="button" class="toc-toggle" aria-expanded="false"><span>Jump to manual
+          section</span><span>▾</span></button>
+      <div class="toc-links">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Setup</div>
+          <a class="sidebar-link active" href="#getting-started">Getting Started</a>
+          <a class="sidebar-link" href="#top-bar">Top Bar</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">The 3-Step Wizard</div>
+          <a class="sidebar-link" href="#step1-replies">1 · Replies &amp; Reel Scope</a>
+          <a class="sidebar-link" href="#step2-filter">2 · Filter &amp; Rules</a>
+          <a class="sidebar-link" href="#step3-run">3 · Run Settings</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">AI Replies</div>
+          <a class="sidebar-link" href="#ai-settings">Connect AI Provider</a>
+          <a class="sidebar-link" href="#reply-type">Reply Type</a>
+          <a class="sidebar-link" href="#advanced-settings">Advanced Settings</a>
+          <a class="sidebar-link" href="#preview">Preview Sample Replies</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Monitoring</div>
+          <a class="sidebar-link" href="#health-check">Health Check</a>
+          <a class="sidebar-link" href="#activity-log">Activity Log &amp; History</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="docs-content">
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="getting-started">
+        <div class="doc-kicker">SETUP · 01</div>
+        <h2>Getting Started</h2>
+        <p class="doc-sub">Three things need to be true before Start does anything: the extension is loaded, a Facebook
+          Reel or Post with its comment section is the active tab, and your reply settings are filled in.</p>
+
+        <ol>
+          <li><strong>Load the extension.</strong> In Chrome, go to <code class="mono">chrome://extensions</code>, turn
+            on Developer mode, and click <strong>Load unpacked</strong>. Pin it to the toolbar so the side panel is one
+            click away.</li>
+          <li><strong>Open a Facebook Reel or Post.</strong> It needs its comment section visible — the side panel
+            checks this before letting you do anything else.</li>
+          <li><strong>Open the side panel</strong> by clicking the FCA icon in your toolbar.</li>
+        </ol>
+
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠</span>
+          <p>If the side panel opens on a tab that isn't Facebook, every field is grayed out and a warning appears
+            instead. Switch to a Facebook tab with a Reel/Post open, then reopen the panel.</p>
+        </div>
+
+        <div class="step-grid-2">
+          <div class="shot-full" style="margin:0;">
+            <div class="shot-wrap" style="aspect-ratio:551/841;">
+              <img src="assets/img/not-facebook-warning.png" alt="Warning shown when the active tab isn't Facebook" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-full-cap">Shown whenever the active tab isn't a Facebook Reel or Post.</div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/844;">
+              <img src="assets/img/tos-disclaimer.png" alt="Before you start automating — risk disclaimer modal" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:65.5%; left:16.5%; width:67%; height:4%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>One-time risk disclaimer</h4>
+              <p>Shown on your very first run. Check "I understand this risk" and click <strong>Continue</strong> —
+                saved permanently on this device.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="top-bar">
+        <div class="doc-kicker">SETUP · 02</div>
+        <h2>Top Bar</h2>
+        <p class="doc-sub">Persistent header controls visible on every step of the wizard.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:542/841;">
+              <img src="assets/img/step1-full.png"
+                alt="Top bar showing Background, API Setup, Health Check, and theme toggle" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:9.2%; left:3.2%; width:93.6%; height:6.8%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Background · API Setup · Health Check</h4>
+              <p><strong>Background</strong> keeps running while you switch tabs. <strong>API Setup</strong> configures
+                AI providers. <strong>Health Check</strong> verifies page DOM signals before runs.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:556/842;">
+              <img src="assets/img/dark-mode.png"
+                alt="Dark mode enabled, with the theme toggle in the top-right corner" loading="lazy" decoding="async">
+              <div class="hl-box copper" style="top:3.2%; left:89.2%; width:7.2%; height:4.6%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Theme toggle</h4>
+              <p>The moon/sun icon switches light and dark mode inside the Chrome Side Panel — your preference saves
+                automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="step1-replies">
+        <div class="doc-kicker">WIZARD · STEP 1</div>
+        <h2>Replies &amp; Reel Scope</h2>
+        <p class="doc-sub">Defines fallback reply text, signatures, deterministic keyword overrides, and how many reels
+          to cover.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:542/841;">
+              <img src="assets/img/step1-full.png" alt="Step 1 — Default Replies field" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:38.0%; left:3.5%; width:93%; height:27.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Default Replies <span style="color:var(--red); font-family:var(--font-mono); font-size:12px;">Reply 1
+                  required</span></h4>
+              <p>Up to 10 random fallback replies used when no keyword matches and AI is off (or fails). Reply 1 is
+                mandatory.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:542/841;">
+              <img src="assets/img/step1-full.png" alt="Step 1 — Signature field" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:67.2%; left:3.5%; width:93%; height:14.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Signature <span
+                  style="color:var(--text-faint); font-family:var(--font-mono); font-size:12px;">optional</span></h4>
+              <p>Short closing line appended locally on a new line to <strong>every</strong> reply — never sent to the
+                AI model.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/845;">
+              <img src="assets/img/step1-keyword-reelscope.png" alt="Keyword Rules card" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:6.2%; left:3.5%; width:93%; height:33.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Keyword Rules <span
+                  style="color:var(--text-faint); font-family:var(--font-mono); font-size:12px;">optional</span></h4>
+              <p>Comma-separated keywords (e.g. "price, cost") mapped to a fixed reply. Checked <strong>before</strong>
+                AI and always wins.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/845;">
+              <img src="assets/img/step1-keyword-reelscope.png" alt="Reel Scope options" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:41.2%; left:3.5%; width:93%; height:43.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Reel Scope</h4>
+              <p>Choose preset counts (3 / 5 / 10), a custom limit, "Just this reel", or continuous "All reels".</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="step2-filter">
+        <div class="doc-kicker">WIZARD · STEP 2</div>
+        <h2>Filter &amp; Rules</h2>
+        <p class="doc-sub">Controls which comments are scanned, skipped, or actioned.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/840;">
+              <img src="assets/img/topbar-step2-filter.png" alt="Comment Filter options" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:38.2%; left:3.5%; width:93%; height:32.5%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Comment Filter</h4>
+              <p>Applies Most relevant, Newest, All comments, or Hidden by you. Uses dual-signal checks so active reels
+                are never skipped falsely.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:550/841;">
+              <img src="assets/img/step2-filter-skip-action.png" alt="Skip Condition options" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:24.8%; left:3.5%; width:93%; height:32.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Skip Condition</h4>
+              <p>Skip already liked, already replied, either — or never skip. Reads Facebook's native Like state
+                directly from the DOM.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:550/841;">
+              <img src="assets/img/step2-filter-skip-action.png" alt="Action Type options" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:59.0%; left:3.5%; width:93%; height:25.5%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Action Type</h4>
+              <p><strong>Only like</strong>, <strong>Only reply</strong>, or <strong>Like with reply</strong>. Both
+                execute together on the same comment in one step.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="step3-run">
+        <div class="doc-kicker">WIZARD · STEP 3</div>
+        <h2>Run Settings</h2>
+        <p class="doc-sub">Sets quota limits, randomized human delays, dry runs, and live execution controls.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:550/842;">
+              <img src="assets/img/step3-actionlimit-delay.png" alt="Action Limit settings" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:38.0%; left:3.5%; width:93%; height:31.8%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Action Limit</h4>
+              <p>Set a budget <strong>per reel</strong> or <strong>total</strong> across the run (10 / 20 / 50 / 100
+                presets or unlimited). Only real actions count.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:552/843;">
+              <img src="assets/img/delay-start-row.png" alt="Delay options and Dry run" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:3.2%; left:4.5%; width:91%; height:42.6%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Delay &amp; Dry Run</h4>
+              <p>Randomized gap between actions (Instant to Relaxed 8–12s or custom). Enable <strong>Dry run</strong> to
+                simulate safely first.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:552/843;">
+              <img src="assets/img/delay-start-row.png" alt="Start, Pause, Stop, Skip this reel, Rerun" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:47.0%; left:4.5%; width:91%; height:20.5%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Live Run Controls</h4>
+              <p><strong>Start</strong>, <strong>Pause</strong> mid-comment, <strong>Stop</strong>, <strong>Skip this
+                  reel</strong> cleanly, or <strong>Rerun</strong> in one click.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:551/844;">
+              <img src="assets/img/run-controls-live.png" alt="Live per-reel progress indicator during a run" loading="lazy" decoding="async">
+              <div class="hl-box copper" style="top:24.0%; left:4.5%; width:91%; height:4.8%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Live progress indicator</h4>
+              <p>Real-time reel quota line (<code class="mono">0 / 20 comments replied</code>) tracks the current budget
+                live above the counters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="shot-pair">
+          <div class="shot-full">
+            <div class="shot-wrap" style="aspect-ratio:551/844;">
+              <img src="assets/img/run-controls-live.png" alt="Counters and Activity Log during a live run" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-full-cap">Live counters (Processed / Actioned / Skipped / Reels) and Activity Log update in
+              real time.</div>
+          </div>
+          <div class="shot-full">
+            <div class="shot-wrap" style="aspect-ratio:568/861;">
+              <img src="assets/img/notification.png" alt="Desktop notification summarizing a finished run" loading="lazy" decoding="async">
+              <div class="hl-box copper" style="top:80.5%; left:17.5%; width:82%; height:19%;"></div>
+            </div>
+            <div class="shot-full-cap">Native desktop notification summarizes totals and exit reason when any run
+              finishes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="ai-settings">
+        <div class="doc-kicker">AI REPLIES · 01</div>
+        <h2>Connect AI Provider</h2>
+        <p class="doc-sub">Opened via "API Setup" in the top bar. Completely optional — with AI off, Keyword Rules and
+          Default Replies handle every comment locally.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:550/842;">
+              <img src="assets/img/connect-ai-top.png" alt="Connect AI Provider modal — enable checkbox" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:12.4%; left:17.2%; width:43%; height:3.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Enable AI-generated replies</h4>
+              <p>Toggles AI during runs. A passing API connection test or Preview turns this on automatically.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:550/842;">
+              <img src="assets/img/connect-ai-top.png" alt="Provider, API Key, Model, Batch size" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:18.2%; left:18%; width:60%; height:37.5%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Provider, Key, Model &amp; Batch</h4>
+              <p>Supports <strong>Groq</strong>, <strong>OpenAI</strong>, <strong>Google Gemini</strong>, or any
+                OpenAI-compatible URL with configurable batching (default 30).</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:555/846;">
+              <img src="assets/img/connect-ai-dropdown.png" alt="Provider dropdown and AI failure fallback options" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:57.5%; left:18%; width:60%; height:13.8%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>On API error or quota limit</h4>
+              <p>Choose to fall back seamlessly to your default reply pool or halt automation safely for review.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="reply-type">
+        <div class="doc-kicker">AI REPLIES · 02</div>
+        <h2>Reply Type</h2>
+        <p class="doc-sub">Configures tone, multi-language matching, and how caption links or product questions are
+          answered.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:554/843;">
+              <img src="assets/img/replytype-tone-lang-link.png" alt="Tone and Reply language" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:16.5%; left:18.5%; width:59%; height:24.8%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Tone &amp; Reply Language</h4>
+              <p>Select Professional, Engaging, or Casual tone; auto-match commenter language (Hindi/Hinglish/EN) or
+                force English.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:554/843;">
+              <img src="assets/img/replytype-tone-lang-link.png" alt="Link/source question handling" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:42.8%; left:18.5%; width:59%; height:21.0%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Link &amp; Source Inquiries</h4>
+              <p>Answer from the reel caption when confident (or ask to DM via <code class="mono">dm_fallback</code>),
+                or return a fixed default URL reply.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="advanced-settings">
+        <div class="doc-kicker">AI REPLIES · 03</div>
+        <h2>Advanced Settings</h2>
+        <p class="doc-sub">Collapsed and off by default. Untouched controls are omitted cleanly from the system prompt.
+        </p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:551/842;">
+              <img src="assets/img/replytype-advanced-expanded.png" alt="Reply length and Emoji usage dropdowns" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:21.2%; left:18.5%; width:59%; height:18.6%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Reply length &amp; Emoji usage</h4>
+              <p>Pin length (Short / Medium / Long) and emoji density (Off / Minimal / Expressive), or leave
+                auto-decided.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:551/842;">
+              <img src="assets/img/replytype-advanced-expanded.png" alt="Skip negative comments checkbox" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:54.0%; left:19%; width:57%; height:4.8%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Skip negative/complaint comments</h4>
+              <p>Schema-enforced protection: flags hostile complaints as <code class="mono">negative_skip</code> for
+                manual review instead of replying.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="shot-pair">
+          <div class="shot-full">
+            <div class="shot-wrap" style="aspect-ratio:552/845;">
+              <img src="assets/img/replytype-advanced-save.png" alt="Save Reply Type confirmation" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:38.0%; left:19.5%; width:58%; height:11.2%;"></div>
+            </div>
+            <div class="shot-full-cap">"Save Reply Type" regenerates the request format immediately and confirms sync.
+            </div>
+          </div>
+
+          <div class="shot-full">
+            <div class="shot-wrap" style="aspect-ratio:549/843;">
+              <img src="assets/img/replytype-format-preview.png" alt="View / edit request format textarea" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-full-cap">"View / edit request format" exposes the exact editable system prompt with
+              1-click Reset.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="preview">
+        <div class="doc-kicker">AI REPLIES · 04</div>
+        <h2>Preview Sample Replies</h2>
+        <p class="doc-sub">Dry-test your AI tone and rules against custom comments without opening or touching Facebook.
+        </p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/843;">
+              <img src="assets/img/preview-expanded-request.png" alt="Preview textarea and generated reply" loading="lazy" decoding="async">
+              <div class="hl-box" style="top:6.2%; left:18.5%; width:59%; height:30.2%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>Type a comment, see the reply</h4>
+              <p>Enter one or more sample comments (one per line) and click Send to inspect generated replies live.</p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/843;">
+              <img src="assets/img/preview-expanded-request.png" alt="View request and response dropdown expanded" loading="lazy" decoding="async">
+              <div class="hl-box amber" style="top:37.5%; left:18.5%; width:59%; height:54.0%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>"▸ View request &amp; response"</h4>
+              <p>Inspect the complete system prompt, user payload, active model, and raw JSON output returned by the
+                provider.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="shot-pair">
+          <div class="shot-full">
+            <div class="shot-wrap" style="aspect-ratio:550/844;">
+              <img src="assets/img/format-connected-preview.png"
+                alt="Connect API showing Connected, above Preview sample replies" loading="lazy" decoding="async">
+              <div class="hl-box emerald" style="top:51.5%; left:18.5%; width:48%; height:5.8%;"></div>
+            </div>
+            <div class="shot-full-cap">"Connected — AI-generated replies turned on" confirms API verification above the
+              Preview box.</div>
+          </div>
+
+          <div class="shot-full">
+            <div class="shot-wrap" style="aspect-ratio:550/843;">
+              <img src="assets/img/format-connected-preview2.png"
+                alt="Preview with a generated reply and the collapsed request/response link" loading="lazy" decoding="async">
+              <div class="hl-box cyan" style="top:67.5%; left:18.5%; width:59%; height:14.5%;"></div>
+            </div>
+            <div class="shot-full-cap">Generated replies appear inline under your test comment with request/response
+              details one click away.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="health-check">
+        <div class="doc-kicker">MONITORING · 01</div>
+        <h2>Health Check</h2>
+        <p class="doc-sub">A read-only pre-flight diagnostic verifying all 7 Facebook DOM signals on the open page.</p>
+
+        <div class="step-grid-2">
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:549/844;">
+              <img src="assets/img/health-check-success.png" alt="Health Check — everything passing" loading="lazy" decoding="async">
+              <div class="hl-box emerald" style="top:26.8%; left:16.5%; width:67%; height:55.5%;"></div>
+            </div>
+            <div class="step-figure-body">
+              <h4>A clean pass</h4>
+              <p>Verifies comments, Like/Reply buttons, commenter name, text, caption, and filter dropdown. Click
+                <strong>↻ Re-check</strong> anytime.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-figure">
+            <div class="shot-wrap" style="aspect-ratio:553/843;">
+              <img src="assets/img/health-check-mismatch.png" alt="Health Check — some checks failing" loading="lazy" decoding="async">
+            </div>
+            <div class="step-figure-body">
+              <h4>When something's flagged</h4>
+              <p>A red ✕ reports what's missing on the current reel (for instance, 0 comments present) — see below to
+                troubleshoot.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">ⓘ</span>
+          <p><strong>A red ✕ describes the current page, not always an error.</strong> If a reel genuinely has zero
+            comments, "Comments detected" shows ✕. See <a href="troubleshooting.html#health-check-mismatch"
+              style="color:var(--cyan); font-weight:700;">Troubleshooting</a> for details.</p>
+        </div>
+
+        <div class="shot-full">
+          <div class="shot-wrap" style="aspect-ratio:551/846;">
+            <img src="assets/img/health-check-cant-reach.png" alt="Health Check — can't reach the page" loading="lazy" decoding="async">
+          </div>
+          <div class="shot-full-cap">"CAN'T CHECK — Could not reach the page" means the Facebook tab needs an F5 reload
+            after reloading the extension.</div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <div class="doc-section" id="activity-log">
+        <div class="doc-kicker">MONITORING · 02</div>
+        <h2>Activity Log &amp; Run History</h2>
+        <p class="doc-sub">Real-time timestamped audit trail of every skip decision, AI reply, filter reset, and CSV
+          history export.</p>
+
+        <div class="shot-full">
+          <div class="shot-wrap" style="aspect-ratio:553/841;">
+            <img src="assets/img/run-controls-idle.png" alt="Activity Log and Run History" loading="lazy" decoding="async">
+          </div>
+          <div class="shot-full-cap">Newest-first live Activity Log + persistent Run History (last 10 runs exportable as
+            CSV spreadsheets).</div>
+        </div>
+
+        <h3>Reading a typical line</h3>
+        <ul>
+          <li><code class="mono">Liked + Replied: "Thanks so much! 😊..."</code> — a normal successful action.</li>
+          <li><code class="mono">Skipped (matches skip condition) — moving on instantly, no wait.</code> — matched Step
+            2 skip rules.</li>
+          <li><code class="mono">⚠ Negative/complaint comment — skipped for manual review: "..."</code> — flagged by
+            schema sentiment protection.</li>
+          <li><code class="mono">❓ Couldn't answer confidently → directed to DM.</code> — logged as <code
+              class="mono">dm_fallback</code> for follow-up.</li>
+          <li><code class="mono">Refreshed comments by re-selecting "Newest".</code> — safe dual-signal comment list
+            refresh.</li>
+        </ul>
+      </div>
+
+      <div id="noGuideMatch" class="callout callout-info" style="display:none;">
+        <span class="callout-icon">ⓘ</span>
+        <p>No manual sections matched your search. Clear the search box above to see all sections.</p>
+      </div>
+
+      <div class="doc-pager">
+        <a href="features.html" class="btn btn-secondary">← All Features</a>
+        <a href="troubleshooting.html" class="btn btn-primary">Having an issue? Troubleshooting →</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+            <span>FB Comment Assist</span>
+          </a>
+          <p class="footer-brand-desc">Smart Chrome Side Panel extension for automating likes and context-aware AI
+            replies on Facebook Reels and Posts.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="how-to-use.html">How to Use</a>
+          <a href="features.html">Features</a>
+          <a href="developer.html">Developer Docs</a>
+          <a href="troubleshooting.html">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Wizard Steps</h4>
+          <a href="how-to-use.html#getting-started">Getting Started</a>
+          <a href="how-to-use.html#step1-replies">Step 1 — Replies</a>
+          <a href="how-to-use.html#step2-filter">Step 2 — Filter &amp; Rules</a>
+          <a href="how-to-use.html#step3-run">Step 3 — Run Settings</a>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <a href="developer.html#architecture">System Overview</a>
+          <a href="developer.html#dual-signal">Dual-Signal Logic</a>
+          <a href="developer.html#schema">Schema Control</a>
+          <a href="troubleshooting.html#reload">Common Fixes</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>FB Comment Assist — created by Tapendu Pal.</span>
+        <a href="index.html" style="color:var(--cyan); font-weight:700;">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Zoom Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot Zoom View">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="closeLightbox" aria-label="Close zoom">×</button>
+      <div class="lightbox-img-wrap" id="lightboxWrap"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

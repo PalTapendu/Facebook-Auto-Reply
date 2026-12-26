@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Docs — FB Comment Assist</title>
+  <meta name="description"
+    content="Architecture, MV3 permissions, message types, core automation loop, DOM locators, and design decisions for FB Comment Assist.">
+  <meta name="theme-color" content="#EFEDE6">
+  <meta property="og:title" content="Developer Docs — FB Comment Assist">
+  <meta property="og:description" content="Technical architecture, MV3 permissions, and dual-signal DOM loop for FB Comment Assist.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.appear,.line-inner,.reveal,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;}</style></noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+          <span>FB Comment Assist</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" aria-expanded="false">How to Use <span class="chev"></span></button>
+            <div class="mega-menu">
+              <a class="mega-item" href="how-to-use.html#getting-started"><span
+                  class="mega-item-icon">▸</span><span><span class="mega-item-title">Getting Started</span><span
+                    class="mega-item-desc">Install, risk disclaimer, first run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#top-bar"><span class="mega-item-icon">⛭</span><span><span
+                    class="mega-item-title">Top Bar</span><span class="mega-item-desc">Background mode, API Setup,
+                    Health Check, theme</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step1-replies"><span class="mega-item-icon">1</span><span><span
+                    class="mega-item-title">Step 1 — Replies</span><span class="mega-item-desc">Default replies,
+                    signature, keyword rules, reel scope</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step2-filter"><span class="mega-item-icon">2</span><span><span
+                    class="mega-item-title">Step 2 — Filter &amp; Rules</span><span class="mega-item-desc">Comment
+                    filter, skip condition, action type</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step3-run"><span class="mega-item-icon">3</span><span><span
+                    class="mega-item-title">Step 3 — Run Settings</span><span class="mega-item-desc">Action limit,
+                    delay, live run controls</span></span></a>
+              <a class="mega-item" href="how-to-use.html#ai-settings"><span class="mega-item-icon">✦</span><span><span
+                    class="mega-item-title">Connect AI Provider</span><span class="mega-item-desc">API key, Reply Type,
+                    Advanced settings, Preview</span></span></a>
+              <a class="mega-item" href="how-to-use.html#health-check"><span class="mega-item-icon">✓</span><span><span
+                    class="mega-item-title">Health Check</span><span class="mega-item-desc">Verify the page before you
+                    commit to a run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#activity-log"><span class="mega-item-icon">☰</span><span><span
+                    class="mega-item-title">Activity Log &amp; History</span><span class="mega-item-desc">Reading a run,
+                    notifications, CSV export</span></span></a>
+            </div>
+          </div>
+          <a href="features.html" class="nav-link">Features</a>
+          <a href="developer.html" class="nav-link active">Developer Docs</a>
+          <a href="troubleshooting.html" class="nav-link">Troubleshooting</a>
+        </nav>
+        <a href="how-to-use.html#getting-started" class="btn-roll btn-roll--sm header-cta">
+          <span class="btn-roll__text">
+            <span class="btn-roll__label">Get Started</span>
+            <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Get Started</span>
+          </span>
+          <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">↗</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <section class="page-hero with-border">
+    <div class="wrap">
+      <div class="eyebrow appear" style="--d:40ms" data-scramble>Architecture &amp; Internals</div>
+      <h1><span class="line-mask"><span class="line-inner" style="--d:110ms">Developer <em
+              class="hero-em">Documentation</em></span></span></h1>
+      <p class="appear" style="--d:220ms">Technical architecture for FB Comment Assist — Manifest V3 contexts,
+        scoped host permissions, message passing, DOM locators, and schema control.</p>
+    </div>
+  </section>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Developer Documentation">
+      <button type="button" class="toc-toggle" aria-expanded="false"><span>Jump to module</span><span>▾</span></button>
+      <div class="toc-links">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Architecture</div>
+          <a class="sidebar-link active" href="#architecture">Overview</a>
+          <a class="sidebar-link" href="#file-map">File Map</a>
+          <a class="sidebar-link" href="#permissions">Permissions Model</a>
+          <a class="sidebar-link" href="#messaging">Message Types</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">content.js — Core Loop</div>
+          <a class="sidebar-link" href="#run-automation">runAutomation()</a>
+          <a class="sidebar-link" href="#process-reel">processCurrentReel()</a>
+          <a class="sidebar-link" href="#dual-signal">Dual-signal detection</a>
+          <a class="sidebar-link" href="#filter-refresh">Safe filter refresh</a>
+          <a class="sidebar-link" href="#handle-comment">handleComment()</a>
+          <a class="sidebar-link" href="#flush-queue">flushAIQueue()</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">content.js — DOM Locators</div>
+          <a class="sidebar-link" href="#query-own">queryOwn / queryOwnAll</a>
+          <a class="sidebar-link" href="#comment-text">getCommentText()</a>
+          <a class="sidebar-link" href="#reel-nav">findNextReelButton()</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">background.js — AI &amp; System</div>
+          <a class="sidebar-link" href="#schema">buildReplySchema()</a>
+          <a class="sidebar-link" href="#notifications">Desktop notifications</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">sidepanel.js — UI</div>
+          <a class="sidebar-link" href="#tos">ensureTosAcknowledged()</a>
+          <a class="sidebar-link" href="#theme">Theme toggle</a>
+          <a class="sidebar-link" href="#collect-settings">collectSettings()</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Design Decisions</div>
+          <a class="sidebar-link" href="#design-decisions">Why it's built this way</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="docs-content">
+
+      <div class="doc-section" id="architecture">
+        <div class="doc-kicker">ARCHITECTURE · 01</div>
+        <h2>Overview</h2>
+        <p class="doc-sub">FB Comment Assist is a Manifest V3 Chrome extension with three cooperating contexts. There is
+          no backend server — everything runs inside the browser.</p>
+
+        <div class="grid-3" style="margin:24px 0 8px;">
+          <div class="card">
+            <div class="card-icon">▤</div>
+            <h3>Side Panel (UI)</h3>
+            <p><code class="mono">sidepanel.html</code> + <code class="mono">sidepanel.js</code>. Collects settings,
+              drives the 3-step wizard, renders the Activity Log, theme, and the ToS gate.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon amber">◈</div>
+            <h3>Content Script</h3>
+            <p><code class="mono">content.js</code>, injected into <code class="mono">facebook.com</code>. Owns the
+              entire automation loop — every DOM read, click, and typed reply.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon emerald">✦</div>
+            <h3>Background Worker</h3>
+            <p><code class="mono">background.js</code>. Calls AI providers, and creates desktop notifications + run
+              history when a run finishes.</p>
+          </div>
+        </div>
+
+        <p style="margin-top:22px;">AI calls live in the background worker rather than the content script because a
+          content script's <code class="mono">fetch()</code> is subject to the host page's CSP and can trip CORS
+          restrictions Facebook sets for its own origin. The background worker has its own separately-declared <code
+            class="mono">host_permissions</code> and isn't bound by Facebook's CSP.</p>
+      </div>
+
+      <div class="doc-section" id="file-map">
+        <div class="doc-kicker">ARCHITECTURE · 02</div>
+        <h2>File Map</h2>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>manifest.json</strong></td>
+              <td>MV3 manifest — permissions, entry points, content-script matches, the <code
+                  class="mono">notifications</code> permission.</td>
+            </tr>
+            <tr>
+              <td><strong>content.js</strong></td>
+              <td>The automation engine — DOM locators, the reel/comment loop, AI routing, human-like typing (~1,650
+                lines).</td>
+            </tr>
+            <tr>
+              <td><strong>sidepanel.js</strong></td>
+              <td>Side-panel UI logic — settings, the AI modal, Health Check, theme, ToS gate, Activity Log (~1,400
+                lines).</td>
+            </tr>
+            <tr>
+              <td><strong>background.js</strong></td>
+              <td>AI provider calls, desktop notifications, run history persistence (~280 lines).</td>
+            </tr>
+            <tr>
+              <td><strong>sidepanel.html / .css</strong></td>
+              <td>Side-panel markup and styling, including the light/dark theme variables.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-section" id="permissions">
+        <div class="doc-kicker">ARCHITECTURE · 03</div>
+        <h2>Permissions Model</h2>
+        <p class="doc-sub">Scoped deliberately narrow — no broad host access is requested up front.</p>
+        <div class="code-block">
+          <div class="code-head"><span>manifest.json</span><span>excerpt</span></div>
+          <pre><code>"permissions": ["storage", "notifications"],
+"host_permissions": [
+  "https://www.facebook.com/*",
+  "https://business.facebook.com/*",
+  "https://api.groq.com/*",
+  "https://api.openai.com/*",
+  "https://generativelanguage.googleapis.com/*"
+],
+"optional_host_permissions": ["https://*/*"]</code></pre>
+        </div>
+        <p>The three built-in AI providers are declared up front since their domains are known. A custom "Other"
+          endpoint can point anywhere, so that access is <strong>optional</strong> and requested at runtime only when
+          actually needed. <code class="mono">notifications</code> is what allows the background worker to raise the
+          run-finished desktop notification.</p>
+        <div class="callout callout-info">
+          <span class="callout-icon">ⓘ</span>
+          <p>Changing <code class="mono">host_permissions</code> requires the extension to be fully removed and reloaded
+            — a simple "Reload" doesn't always re-apply a permissions change reliably. See <a
+              href="troubleshooting.html#reload" style="color:var(--cyan); font-weight:700;">Troubleshooting</a>.</p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="messaging">
+        <div class="doc-kicker">ARCHITECTURE · 04</div>
+        <h2>Message Types</h2>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Direction</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GET_STATUS</strong></td>
+              <td>panel → content</td>
+              <td>Sync UI state when the panel reopens mid-run.</td>
+            </tr>
+            <tr>
+              <td><strong>START_AUTOMATION</strong></td>
+              <td>panel → content</td>
+              <td>Begins <code class="mono">runAutomation()</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>STOP_AUTOMATION</strong></td>
+              <td>panel → content</td>
+              <td>Sets <code class="mono">STOP_REQUESTED = true</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>PAUSE_AUTOMATION / RESUME_AUTOMATION</strong></td>
+              <td>panel → content</td>
+              <td>Toggles <code class="mono">USER_PAUSED</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>SKIP_REEL</strong></td>
+              <td>panel → content</td>
+              <td>Sets <code class="mono">SKIP_REEL_REQUESTED = true</code> — abandons the current reel only.</td>
+            </tr>
+            <tr>
+              <td><strong>HEALTH_CHECK</strong></td>
+              <td>panel → content</td>
+              <td>Runs the 7-point read-only check.</td>
+            </tr>
+            <tr>
+              <td><strong>AI_TEST_CONNECTION / AI_REQUEST</strong></td>
+              <td>panel/content → background</td>
+              <td>Provider auth check, and the actual reply-generation call.</td>
+            </tr>
+            <tr>
+              <td><strong>AUTOMATION_DONE</strong></td>
+              <td>content → background</td>
+              <td>Triggers the desktop notification and writes a Run History entry.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-section" id="run-automation">
+        <div class="doc-kicker">CORE LOOP · 01</div>
+        <h2>runAutomation()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — the outermost loop. Each iteration: check
+          stop/pause state → compute this reel's budget → <code class="mono">processCurrentReel()</code> → <code
+            class="mono">goToNextReel()</code> → clear the per-reel processed-comment cache → repeat.</p>
+      </div>
+
+      <div class="doc-section" id="process-reel">
+        <div class="doc-kicker">CORE LOOP · 02</div>
+        <h2>processCurrentReel()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — everything on a single reel: dual-signal detection
+          → the batch loop → load-more → the AI queue's final flush.</p>
+      </div>
+
+      <div class="doc-section" id="dual-signal">
+        <div class="doc-kicker">CORE LOOP · 03</div>
+        <h2>Dual-signal "has comments" detection</h2>
+        <p class="doc-sub">v14.4 — the most-revised piece of logic in the project. Went through three iterations before
+          landing here.</p>
+
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>processCurrentReel() — dual-signal check</span></div>
+          <pre><code><span class="tok-cm">// Never conclude "no comments" from the filter check alone — always
+// check for comments directly too, and only skip the reel when BOTH
+// signals agree there's nothing here.</span>
+const filterResult = await selectCommentFilter(settings.filterType);
+const commentsAppeared = await waitForCommentsToAppear();
+
+if (!filterResult.found &amp;&amp; !commentsAppeared) {
+  report(`Reel #${COUNTERS.reels}: no comment filter option found and ` +
+    `no comments detected — this reel most likely has none. Moving on.`);
+  return 0;
+}
+if (!commentsAppeared) {
+  report(`Reel #${COUNTERS.reels}: filter was found and applied, but no ` +
+    `comments appeared after waiting — moving on.`);
+  return 0;
+}
+if (!filterResult.found) {
+  report(`Reel #${COUNTERS.reels}: comment filter option wasn't found, ` +
+    `but comments are present — continuing without changing the filter.`);
+}</code></pre>
+        </div>
+
+        <h3>How this evolved</h3>
+        <ol>
+          <li><strong>v13</strong> — checked for comments first, applied the filter after. Bug: Facebook only shows the
+            filter control when a reel has comments, so a reel with nothing visible under the default sort never got its
+            filter applied at all, and was wrongly skipped.</li>
+          <li><strong>v14</strong> — flipped the order: filter first, then comments, with the filter's absence alone
+            treated as "no comments."</li>
+          <li><strong>v14.4</strong> — realized filter-absence alone is still just one signal, and can be wrong (locator
+            gaps, slow renders). Now both checks always run, independently, and a reel is only skipped when they agree.
+          </li>
+        </ol>
+      </div>
+
+      <div class="doc-section" id="filter-refresh">
+        <div class="doc-kicker">CORE LOOP · 04</div>
+        <h2>Safe filter refresh</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — forces Facebook to genuinely reload the comment
+          list when the filter dropdown already shows the target label (which can happen while the underlying list is
+          still stale from the previous reel).</p>
+
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>forceFilterRefresh() — v14.3, after a v14.2
+              regression</span></div>
+          <pre><code>async function forceFilterRefresh(targetLabel) {
+  <span class="tok-cm">// v14.3: re-selects the SAME already-selected option — never touches
+  // any other filter. A v14.2 version switched to a DIFFERENT option and
+  // back, which caused two real problems: an unstable dropdown state on
+  // the next reel, and — worse — landing on the wrong filter entirely if
+  // the switch-back didn't fully register, showing old already-handled
+  // comments that made the skip condition wrongly match everything.</span>
+  const filterBtn = <span class="tok-cm">/* find the filter button */</span>;
+  click(filterBtn);
+  await sleep(700);
+  const targetOption = <span class="tok-cm">/* find the menu item matching targetLabel */</span>;
+  if (targetOption) {
+    click(targetOption);
+    await sleep(800);
+    report(`Refreshed comments by re-selecting "${targetLabel}".`);
+  }
+}</code></pre>
+        </div>
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠</span>
+          <p>This function's history is a good case study in why a fix needs to be evaluated by what actually happened
+            in a real run, not just by the theory behind it — the "switch away and back" version was theoretically sound
+            but caused a worse regression than the bug it fixed, caught only by reading the Activity Log from a real
+            test.</p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="handle-comment">
+        <div class="doc-kicker">CORE LOOP · 05</div>
+        <h2>handleComment()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — the only function that actually clicks Like or
+          types a reply.</p>
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>Like and Reply execute together</span></div>
+          <pre><code>if (doLike) {
+  const likeBtn = getCommentLikeButton(commentEl);
+  if (likeBtn) { click(likeBtn); likedNow = true; await sleep(400); }
+}
+if (doReply) {
+  const editable = await openReplyBox(commentEl);
+  if (editable) { await typeHumanLike(editable, fullReplyText); <span class="tok-cm">/* ... */</span> }
+}</code></pre>
+        </div>
+        <p>Both blocks run inside the <em>same</em> call, for the <em>same</em> comment — there's no separate like-pass
+          and reply-pass. The Like button doubles as the skip condition's "already handled" signal, so it has to land at
+          the same moment as the reply.</p>
+      </div>
+
+      <div class="doc-section" id="flush-queue">
+        <div class="doc-kicker">CORE LOOP · 06</div>
+        <h2>flushAIQueue()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — sends one batch of queued comments to the AI and
+          applies whatever comes back.</p>
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>Distinguishing an AI response gap from a full
+              failure</span></div>
+          <pre><code>let reply = entry ? entry.reply : null;
+if (!reply) {
+  <span class="tok-cm">// v14.2: only logs when the overall request succeeded but this
+  // SPECIFIC comment's id came back missing or empty — previously
+  // indistinguishable from a comment that legitimately had no text.</span>
+  if (aiReplies) {
+    report(`⚠️ AI didn't return a reply for this comment (id ${id}` +
+      `${entry ? ", empty reply" : ", missing from response"}) — ` +
+      `using the default reply pool instead.`);
+  }
+  reply = pickReply(text, settings);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="doc-section" id="query-own">
+        <div class="doc-kicker">DOM LOCATORS · 01</div>
+        <h2>queryOwn() / queryOwnAll()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — the most-reused locator utility. Solves a real bug:
+          a naive <code class="mono">commentEl.querySelector()</code> can match an element belonging to a <em>nested
+            reply</em>, not the comment itself.</p>
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>closestOwnArticle</span></div>
+          <pre><code>function closestOwnArticle(el, commentEl) {
+  let node = el;
+  while (node &amp;&amp; node !== commentEl) {
+    if (node.getAttribute &amp;&amp; node.getAttribute("role") === "article") return node;
+    node = node.parentElement;
+  }
+  return commentEl;
+}</code></pre>
+        </div>
+        <p>Walk up from a candidate match toward <code class="mono">commentEl</code>; if a <code
+            class="mono">[role="article"]</code> is hit first, that candidate belongs to a nested reply and is rejected.
+          Every comment-scoped locator in the file is built on top of this.</p>
+      </div>
+
+      <div class="doc-section" id="comment-text">
+        <div class="doc-kicker">DOM LOCATORS · 02</div>
+        <h2>getCommentText()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — verified against real exported Facebook HTML, with
+          a defensive fallback added in v14.2.</p>
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>fallback when the primary selector finds nothing</span>
+          </div>
+          <pre><code><span class="tok-cm">// v14.2: a small number of comments were reported getting a default
+// reply despite visibly having real text. Falls back to reading the
+// comment's whole span[lang] wrapper directly if the primary
+// (style-attribute-dependent) selector comes back empty.</span>
+const span = queryOwn(commentEl, "span[lang]");
+if (span) {
+  const text = (span.textContent || "").trim();
+  if (text) return text;
+}</code></pre>
+        </div>
+        <p>If text is still empty after both attempts, the routing stage logs a raw snippet — but <strong>only</strong>
+          if the comment element has some actual text content in the DOM, so a genuine image/GIF-only comment stays
+          silent instead of spamming the log.</p>
+      </div>
+
+      <div class="doc-section" id="reel-nav">
+        <div class="doc-kicker">DOM LOCATORS · 03</div>
+        <h2>findNextReelButton()</h2>
+        <p class="doc-sub"><span class="fn-file">content.js</span> — reel-to-reel navigation.</p>
+        <div class="code-block">
+          <div class="code-head"><span>content.js</span><span>findNextReelButton()</span></div>
+          <pre><code>function findNextReelButton() {
+  const btn = document.querySelector('[aria-label="Next card"][role="button"]');
+  if (!btn || btn.offsetParent === null) return null;
+  return btn;
+}</code></pre>
+        </div>
+        <p>An earlier version matched by scanning every <code class="mono">&lt;svg&gt;</code> on the page for a specific
+          path-data prefix — fragile at document scope. <code class="mono">aria-label="Next card"</code> is the direct,
+          semantic signal Facebook already provides.</p>
+      </div>
+
+      <div class="doc-section" id="schema">
+        <div class="doc-kicker">BACKGROUND · 01</div>
+        <h2>buildReplySchema()</h2>
+        <p class="doc-sub"><span class="fn-file">background.js</span> — the JSON schema every AI provider is asked to
+          fill. As of v14.1, a function of the sentiment-skip setting, not a fixed constant.</p>
+        <div class="code-block">
+          <div class="code-head"><span>background.js</span><span>buildReplySchema(allowNegativeSkip)</span></div>
+          <pre><code>function buildReplySchema(allowNegativeSkip) {
+  const flagEnum = allowNegativeSkip
+    ? ["normal", "dm_fallback", "negative_skip"]
+    : ["normal", "dm_fallback"];
+  return {
+    type: "object",
+    properties: { replies: { type: "array", items: {
+      type: "object",
+      properties: { id: { type: "integer" }, reply: { type: "string" }, flag: { type: "string", enum: flagEnum } },
+      required: ["id", "reply", "flag"], additionalProperties: false,
+    }}},
+    required: ["replies"], additionalProperties: false,
+  };
+}</code></pre>
+        </div>
+        <p>Excluding <code class="mono">"negative_skip"</code> from the enum entirely — rather than just telling the
+          model not to use it — makes it structurally impossible to return, regardless of prompt wording or the model's
+          own judgment.</p>
+      </div>
+
+      <div class="doc-section" id="notifications">
+        <div class="doc-kicker">BACKGROUND · 02</div>
+        <h2>Desktop notifications</h2>
+        <p class="doc-sub"><span class="fn-file">background.js</span> — fires when the content script reports <code
+            class="mono">AUTOMATION_DONE</code>.</p>
+        <div class="code-block">
+          <div class="code-head"><span>background.js</span><span>AUTOMATION_DONE handler</span></div>
+          <pre><code>chrome.notifications.create({
+  type: "basic",
+  iconUrl: "icon128.png",
+  title: "FB Comment Assist — run finished",
+  message: `Actioned: ${counters.actioned} · Skipped: ${counters.skipped} ` +
+    `· Reels: ${counters.reels}\n${msg.reason || ""}`,
+  priority: 1,
+});</code></pre>
+        </div>
+        <p>Fires regardless of how the run ended (reel scope completed, stopped by the user, or an error) — <code
+            class="mono">msg.reason</code> carries that context into the notification text. The same handler also
+          persists a Run History entry to <code class="mono">chrome.storage.local</code>.</p>
+      </div>
+
+      <div class="doc-section" id="tos">
+        <div class="doc-kicker">SIDE PANEL · 01</div>
+        <h2>ensureTosAcknowledged()</h2>
+        <p class="doc-sub"><span class="fn-file">sidepanel.js</span> — gates the very first Start click behind an
+          explicit, checkbox-confirmed risk acknowledgment.</p>
+        <div class="code-block">
+          <div class="code-head"><span>sidepanel.js</span><span>ensureTosAcknowledged()</span></div>
+          <pre><code>const TOS_KEY = "fbCommentAssistTosAck";
+let tosAcknowledged = false;
+
+function ensureTosAcknowledged() {
+  if (tosAcknowledged) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const overlay = $("#tosOverlay");
+    const checkbox = $("#tosCheckbox");
+    const acceptBtn = $("#tosAccept");
+    checkbox.checked = false;
+    acceptBtn.disabled = true; <span class="tok-cm">// stays disabled until the box is checked</span>
+    overlay.classList.remove("hidden");
+    <span class="tok-cm">// ...resolves true on Accept (persisted to storage), false on Cancel</span>
+  });
+}</code></pre>
+        </div>
+        <p>Called from both the Start and Rerun handlers, and short-circuits instantly once acknowledged (<code
+            class="mono">tosAcknowledged</code> is also restored from <code class="mono">chrome.storage.local</code> on
+          load, so it's genuinely a one-time prompt per device).</p>
+      </div>
+
+      <div class="doc-section" id="theme">
+        <div class="doc-kicker">SIDE PANEL · 02</div>
+        <h2>Theme toggle</h2>
+        <p class="doc-sub"><span class="fn-file">sidepanel.js</span> — light/dark mode, persisted across sessions.</p>
+        <div class="code-block">
+          <div class="code-head"><span>sidepanel.js</span><span>theme toggle handler</span></div>
+          <pre><code>$("#themeToggle").addEventListener("click", () =&gt; {
+  const next = document.body.classList.contains("dark") ? "light" : "dark";
+  applyTheme(next);
+  chrome.storage.local.set({ [THEME_KEY]: next });
+});</code></pre>
+        </div>
+        <p><code class="mono">applyTheme()</code> toggles a single class on <code class="mono">&lt;body&gt;</code>;
+          every color in <code class="mono">sidepanel.css</code> is a CSS variable scoped under that class, so the whole
+          panel restyles from one class toggle.</p>
+      </div>
+
+      <div class="doc-section" id="collect-settings">
+        <div class="doc-kicker">SIDE PANEL · 03</div>
+        <h2>collectSettings()</h2>
+        <p class="doc-sub"><span class="fn-file">sidepanel.js</span> — reads every field in the wizard and the AI modal
+          into one flat settings object, which is what gets sent in <code class="mono">START_AUTOMATION</code> and
+          persisted to <code class="mono">chrome.storage.local</code>. This is the single source of truth for "what does
+          a run look like."</p>
+      </div>
+
+      <div class="doc-section" id="design-decisions">
+        <div class="doc-kicker">RATIONALE</div>
+        <h2>Design Decisions</h2>
+        <p class="doc-sub">The "why," for the choices that aren't obvious from the code alone.</p>
+
+        <h3>Why simulated clicks instead of the Graph API?</h3>
+        <p>The Graph API's comment-moderation endpoints require app review and a business-verified app for anything
+          beyond a developer's own test users. Simulating the same clicks a person would make sidesteps that entirely —
+          at the cost of being inherently more fragile to Facebook's markup changing.</p>
+
+        <h3>Why does the reel-detection logic check both signals instead of trusting one?</h3>
+        <p>Because trusting a single signal — even a well-reasoned one — was tried twice (v13's "comments only," v14's
+          "filter only") and both had real, observed failure modes. Two independent signals that both have to agree is
+          strictly more robust than either alone, at the small cost of one extra check per reel.</p>
+
+        <h3>Why is the signature never sent to the AI?</h3>
+        <p>Predictability (guaranteed verbatim text, no risk of an LLM paraphrasing or dropping it) and cost (doesn't
+          consume output-token budget or influence the model's reasoning about tone/length). It's appended as the very
+          last step, after a reply's source has already been decided.</p>
+
+        <h3>Why exclude "negative_skip" from the schema instead of just the prompt?</h3>
+        <p>A system prompt is a strong suggestion; a JSON schema's <code class="mono">enum</code> is a constraint the
+          provider enforces before the response is even returned. Removing the value from the schema is the only fix
+          that's guaranteed regardless of prompt wording, model judgment, or a stale saved prompt.</p>
+
+        <h3>Why show the risk disclaimer instead of just documenting the risk?</h3>
+        <p>Automating interactions on someone else's platform carries a real account-level risk that's easy to
+          underweight if it's just a paragraph in a README nobody reads before clicking Start. Requiring an explicit,
+          checkbox-confirmed acknowledgment inside the tool itself — once, not nagging on every run — puts the decision
+          in front of the person actually about to take the risk, at the moment it matters.</p>
+      </div>
+
+      <div class="doc-pager">
+        <a href="how-to-use.html#getting-started" class="btn btn-secondary">← User Manual</a>
+        <a href="troubleshooting.html" class="btn btn-primary">Troubleshooting Guide →</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+            <span>FB Comment Assist</span>
+          </a>
+          <p class="footer-brand-desc">Smart Chrome Side Panel extension for automating likes and context-aware AI
+            replies on Facebook Reels and Posts.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="how-to-use.html">How to Use</a>
+          <a href="features.html">Features</a>
+          <a href="developer.html">Developer Docs</a>
+          <a href="troubleshooting.html">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Wizard Steps</h4>
+          <a href="how-to-use.html#getting-started">Getting Started</a>
+          <a href="how-to-use.html#step1-replies">Step 1 — Replies</a>
+          <a href="how-to-use.html#step2-filter">Step 2 — Filter &amp; Rules</a>
+          <a href="how-to-use.html#step3-run">Step 3 — Run Settings</a>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <a href="developer.html#architecture">System Overview</a>
+          <a href="developer.html#dual-signal">Dual-Signal v14.4</a>
+          <a href="developer.html#schema">Schema Control</a>
+          <a href="troubleshooting.html#reload">Common Fixes</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>FB Comment Assist — created by Tapendu Pal.</span>
+        <a href="index.html" style="color:var(--cyan); font-weight:700;">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Comment Assist — Autonomous Comment Automation Grounded by AI</title>
+  <meta name="description"
+    content="FB Comment Assist is a Chrome Side Panel extension that automates liking and replying to Facebook Reel and Post comments, grounded in caption-aware AI.">
+  <meta name="theme-color" content="#EFEDE6">
+  <meta property="og:title" content="FB Comment Assist — Autonomous Comment Automation Grounded by AI">
+  <meta property="og:description" content="Dedicated Chrome Side Panel assistant for human-paced Facebook likes and caption-aware replies.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.appear,.line-inner,.reveal,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;}.wr-word{opacity:1!important;}</style></noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="auroraWaveCanvas" data-mode="live-engine" aria-hidden="true"></canvas>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+          <span>FB Comment Assist</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link active">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" aria-expanded="false">How to Use <span class="chev"></span></button>
+            <div class="mega-menu">
+              <a class="mega-item" href="how-to-use.html#getting-started"><span
+                  class="mega-item-icon">▸</span><span><span class="mega-item-title">Getting Started</span><span
+                    class="mega-item-desc">Install, risk disclaimer, first run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#top-bar"><span class="mega-item-icon">⛭</span><span><span
+                    class="mega-item-title">Top Bar</span><span class="mega-item-desc">Background mode, API Setup,
+                    Health Check, theme</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step1-replies"><span class="mega-item-icon">1</span><span><span
+                    class="mega-item-title">Step 1 — Replies</span><span class="mega-item-desc">Default replies,
+                    signature, keyword rules, reel scope</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step2-filter"><span class="mega-item-icon">2</span><span><span
+                    class="mega-item-title">Step 2 — Filter &amp; Rules</span><span class="mega-item-desc">Comment
+                    filter, skip condition, action type</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step3-run"><span class="mega-item-icon">3</span><span><span
+                    class="mega-item-title">Step 3 — Run Settings</span><span class="mega-item-desc">Action limit,
+                    delay, live run controls</span></span></a>
+              <a class="mega-item" href="how-to-use.html#ai-settings"><span class="mega-item-icon">✦</span><span><span
+                    class="mega-item-title">Connect AI Provider</span><span class="mega-item-desc">API key, Reply Type,
+                    Advanced settings, Preview</span></span></a>
+              <a class="mega-item" href="how-to-use.html#health-check"><span class="mega-item-icon">✓</span><span><span
+                    class="mega-item-title">Health Check</span><span class="mega-item-desc">Verify the page before you
+                    commit to a run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#activity-log"><span class="mega-item-icon">☰</span><span><span
+                    class="mega-item-title">Activity Log &amp; History</span><span class="mega-item-desc">Reading a run,
+                    notifications, CSV export</span></span></a>
+            </div>
+          </div>
+          <a href="features.html" class="nav-link">Features</a>
+          <a href="developer.html" class="nav-link">Developer Docs</a>
+          <a href="troubleshooting.html" class="nav-link">Troubleshooting</a>
+        </nav>
+
+        <a href="how-to-use.html#getting-started" class="btn-roll btn-roll--sm header-cta">
+          <span class="btn-roll__text">
+            <span class="btn-roll__label">Get Started</span>
+            <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Get Started</span>
+          </span>
+          <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">↗</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- ======================= HERO (Botanical Sage Silk Wave + Split Chrome Facebook Workbench) ======================= -->
+  <main id="main-content">
+  <section class="hero-aurora">
+    <div class="wrap">
+      <div class="hero-split">
+
+        <div class="hero-left">
+          <h1>
+            <span class="line-mask"><span class="line-inner" style="--d:70ms">Autonomous</span></span><br>
+            <span class="line-mask"><span class="line-inner" style="--d:140ms">Comment <span style="white-space:nowrap">Automation —</span></span></span><br>
+            <span class="line-mask"><span class="line-inner" style="--d:210ms"><em class="hero-em">Grounded by AI<svg class="hero-em-underline" viewBox="0 0 240 12" fill="none" aria-hidden="true"><path d="M2 8.5C58 3 158 2 238 7.5" stroke="#B55E3D" stroke-width="2.4" stroke-linecap="round"/></svg></em></span></span>
+          </h1>
+
+          <p class="hero-lead appear" style="--d:260ms">
+            The dedicated Chrome Side Panel assistant that reads Facebook Reels &amp; Posts, crafts human-paced likes, and automates contextual replies — 100% locally on your browser.
+          </p>
+
+          <div class="hero-cta-row appear" style="--d:330ms">
+            <div class="magnet" data-padding="70" data-strength="4">
+              <button type="button" class="btn-roll" data-open-setup>
+                <span class="btn-roll__text">
+                  <span class="btn-roll__label">Add to Chrome</span>
+                  <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Add to Chrome</span>
+                </span>
+                <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">→</span></span>
+              </button>
+            </div>
+            <a href="how-to-use.html#getting-started" class="hero-manual-btn">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 3.2C2.5 2.54 3.04 2 3.7 2H7.5V13.5H3.7C3.04 13.5 2.5 13 2.5 12.3V3.2Z" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M13.5 3.2C13.5 2.54 12.96 2 12.3 2H8.5V13.5H12.3C12.96 13.5 13.5 13 13.5 12.3V3.2Z" stroke="currentColor" stroke-width="1.35"/>
+              </svg>
+              <span>Read User Manual</span>
+            </a>
+          </div>
+
+          <div class="hero-baseline appear" style="--d:400ms" data-count-group>
+            <span class="hero-baseline-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 1.5L3 9H8L7.2 14.5L13 7H8L8.8 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              <span><strong data-count="100" data-suffix="%">100%</strong> Browser-Local</span>
+            </span>
+            <span class="hero-baseline-dot" aria-hidden="true">·</span>
+            <span class="hero-baseline-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span><strong data-count="4">4</strong>+ AI Providers</span>
+            </span>
+            <span class="hero-baseline-dot" aria-hidden="true">·</span>
+            <span class="hero-baseline-item">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8L13.2 4V7.8C13.2 11.1 10.9 13.5 8 14.5C5.1 13.5 2.8 11.1 2.8 7.8V4L8 1.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              <span><strong data-count="7">7</strong>-Pt Health Check</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Docked Chrome Window: Facebook Reels + 2-Comment Animated Loop + Synced Side Panel -->
+        <div class="hero-right appear" style="--d:240ms">
+          <div class="hero-chrome-box" id="heroBrowserStage">
+            <div class="hcb-top">
+              <span class="hcb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="hcb-tab">
+                <span class="hcb-fb-badge" aria-hidden="true">f</span>
+                <span>Facebook</span>
+              </div>
+            </div>
+
+            <div class="hcb-url-row">
+              <span class="hcb-nav-arrows" aria-hidden="true">←</span>
+              <div class="hcb-url-pill">facebook.com</div>
+            </div>
+
+            <div class="hcb-body">
+              <div class="hcb-sim-cursor" id="hcbSimCursor" aria-hidden="true">
+                <svg viewBox="0 0 18 18" width="18" height="18" fill="none">
+                  <path d="M2.5 1.8L14.5 9.2L8.8 10.6L6.4 16.2L2.5 1.8Z" fill="#161E19" stroke="#FAF9F4" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <!-- Browser Left Pane: Facebook Reels + Animated 2-Comment Auto-Like & Reply Loop -->
+              <div class="hcb-fb">
+                <div class="hcb-fb-bar">
+                  <div class="hcb-fb-author">
+                    <span class="hcb-fb-author-av" aria-hidden="true">AM</span>
+                    <span><strong>Alex Morgan</strong> · Facebook Reels</span>
+                  </div>
+                  <span class="hcb-fb-dots" aria-hidden="true">•••</span>
+                </div>
+
+                <div class="hcb-reel-box">
+                  <div class="hcb-reel-frame">
+                    <span class="hcb-reel-title-overlay">Reel #42 — Product Breakdown</span>
+                    <span class="hcb-reel-duration" aria-hidden="true">0:24</span>
+                    <div class="hcb-reel-wide-card" aria-hidden="true">
+                      <span class="hcb-reel-play">▶</span>
+                    </div>
+                  </div>
+                  <div class="hcb-reel-actions">
+                    <span>👍 Like</span>
+                    <span>💬 Comment</span>
+                    <span>↗ Share</span>
+                  </div>
+                </div>
+
+                <div class="hcb-comments-viewport" id="fbCommentsViewport">
+                  <div class="hcb-comments-track" id="fbCommentsTrack">
+                    <!-- Comment 1: @alex_m -->
+                    <div class="fb-comment is-active" data-c-idx="0" id="fbComment1">
+                      <span class="fb-av" aria-hidden="true">A</span>
+                      <div class="fb-c-content">
+                        <div class="fb-c-author">@alex_m</div>
+                        <div class="fb-c-text">Awesome breakdown! 👍</div>
+                        <div class="fb-c-actions">
+                          <span class="fb-like-pill is-liked" data-like-btn id="fbLike1">👍 Liked</span>
+                          <span class="fb-reply-trigger" data-reply-btn id="fbReplyTrig1">Reply</span>
+                        </div>
+                        <div class="fb-auto-subline" data-subline>✓ Auto-replied · 4.8s human delay</div>
+                        <div class="fb-composer" data-composer>
+                          <div class="fb-composer-input" data-reply-input>
+                            <span class="fb-mention-tag" data-mention>@alex_m</span>&nbsp;<span data-type-target></span><span class="fb-typing-caret" data-caret aria-hidden="true"></span>
+                          </div>
+                          <span class="fb-post-btn" data-post-btn>Post</span>
+                        </div>
+                        <div class="fb-posted-reply" data-posted-box id="fbReplyBox1">
+                          ↳ <strong>FB Page</strong> <span class="fb-mention-inline" data-posted-mention>@alex_m</span> <span data-posted-text id="fbReplyText1">Thanks Alex! Glad the breakdown helped 🙌</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Comment 2: @sarah_j -->
+                    <div class="fb-comment" data-c-idx="1" id="fbComment2">
+                      <span class="fb-av fb-av--2" aria-hidden="true">S</span>
+                      <div class="fb-c-content">
+                        <div class="fb-c-author">@sarah_j</div>
+                        <div class="fb-c-text">Where can I order this?</div>
+                        <div class="fb-c-actions">
+                          <span class="fb-like-pill" data-like-btn id="fbLike2">👍 Like</span>
+                          <span class="fb-reply-trigger" data-reply-btn id="fbReplyTrig2">Reply</span>
+                        </div>
+                        <div class="fb-auto-subline" data-subline id="fbSub2">Queued · next in thread</div>
+                        <div class="fb-composer" data-composer>
+                          <div class="fb-composer-input" data-reply-input>
+                            <span class="fb-mention-tag" data-mention>@sarah_j</span>&nbsp;<span data-type-target></span><span class="fb-typing-caret" data-caret aria-hidden="true"></span>
+                          </div>
+                          <span class="fb-post-btn" data-post-btn>Post</span>
+                        </div>
+                        <div class="fb-posted-reply" data-posted-box id="fbReplyBox2">
+                          ↳ <strong>FB Page</strong> <span class="fb-mention-inline" data-posted-mention>@sarah_j</span> <span data-posted-text id="fbReplyText2"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hcb-scrollbar-track" aria-hidden="true">
+                    <div class="hcb-scrollbar-thumb" id="fbScrollbarThumb"></div>
+                  </div>
+                </div>
+
+                <div class="hcb-write-fake">Write a comment...</div>
+              </div>
+
+              <!-- Browser Right Pane: Minimalist Light Chrome Side Panel -->
+              <div class="hcb-panel">
+                <div class="hsp-head">
+                  <span class="hsp-brand">
+                    <img src="assets/img/favicon.svg" alt="">
+                    <span>FB Comment Assist</span>
+                  </span>
+                  <span class="hsp-dom-ok">✓ Active · Local AI</span>
+                </div>
+
+                <div class="hsp-tabs" role="tablist" aria-label="Side panel mode preview">
+                  <button type="button" class="hsp-tab active" data-hsp-mode="ai" aria-selected="true">Scan Active</button>
+                  <button type="button" class="hsp-tab" data-hsp-mode="draft" aria-selected="false">Draft Reply</button>
+                  <button type="button" class="hsp-tab" data-hsp-mode="keyword" aria-selected="false">Keywords</button>
+                  <button type="button" class="hsp-tab" data-hsp-mode="guard" aria-selected="false">Guard</button>
+                </div>
+
+                <div class="hsp-step-line">
+                  <span class="hsp-step-item is-on" id="hspStepLike">1. Auto-Like</span>
+                  <span aria-hidden="true">—</span>
+                  <span class="hsp-step-item" id="hspStepReply">2. Draft Reply</span>
+                </div>
+
+                <div class="hsp-card">
+                  <div class="hsp-card-line1" id="hspReading">Scanning Reel #42 comments locally...</div>
+                  <div class="hsp-card-line2" id="hspCaptionScan">Draft ready: "Thanks! You can check it out at [Link]."</div>
+                  <div class="hsp-tag-row">
+                    <span class="hsp-tag is-like" id="hspTagLike">Auto-Like</span>
+                    <span class="hsp-tag is-reply" id="hspTagReply">Draft Reply</span>
+                    <span class="hsp-tag is-approved" id="hspTagApproved">Approved</span>
+                  </div>
+                </div>
+
+                <div class="hsp-controls">
+                  <div class="hsp-counts-row">
+                    <span id="hspActionCount">Actioned: 37</span>
+                    <span id="hspElapsedTime">Elapsed: 1m 24s</span>
+                  </div>
+                  <div class="hsp-btn-row">
+                    <button type="button" class="hsp-mini-btn" id="hspPauseBtn">‖ Pause</button>
+                    <button type="button" class="hsp-mini-btn" id="hspSkipBtn">⏭ Skip</button>
+                    <button type="button" class="hsp-send-pill" id="hspSendBtn">Auto-reply · Send</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= INTERACTIVE COMMENT STUDIO (#showcase) ======================= -->
+  <section id="showcase" class="showcase-section">
+    <div class="wrap">
+      <div class="sleek-showcase liquid-glass reveal" data-spotlight>
+        <canvas id="sleekWaveCanvas" aria-hidden="true"></canvas>
+
+        <div class="studio-top">
+          <div>
+            <div class="studio-eyebrow" data-scramble>00 // RULE EVALUATION STUDIO</div>
+            <h2 class="sleek-title">Sleek Comment <em class="serif-em">Management</em></h2>
+          </div>
+
+          <div class="studio-tabs" role="tablist" aria-label="Filter reply simulation scenarios">
+            <button type="button" class="studio-tab active" data-studio-tab="all" aria-selected="true">All Rules</button>
+            <button type="button" class="studio-tab" data-studio-tab="ai" aria-selected="false">Caption AI</button>
+            <button type="button" class="studio-tab" data-studio-tab="keyword" aria-selected="false">Keyword Route</button>
+            <button type="button" class="studio-tab" data-studio-tab="guard" aria-selected="false">Sentiment Guard</button>
+          </div>
+        </div>
+
+        <div class="sleek-cards-grid">
+          <div class="cm-card is-highlighted" data-card-mode="ai">
+            <span class="cm-mode-badge">AI · Tone Match</span>
+            <div class="cm-comment-row">
+              <span class="cm-avatar-portrait" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="26" height="26">
+                  <circle cx="16" cy="12" r="5.5" fill="#E8B89A" />
+                  <path d="M10.5 11.5C10.5 8 13 6 16 6C19 6 21.5 8 21.5 11.5C20.5 9.5 18.5 9 16 9C13.5 9 11.5 9.5 10.5 11.5Z" fill="#3B2A22" />
+                  <path d="M6 29C6.8 23.2 10.8 20 16 20C21.2 20 25.2 23.2 26 29" fill="#5D7496" />
+                </svg>
+              </span>
+              <div class="cm-bubble">Super helpful breakdown 🙌</div>
+            </div>
+            <div class="cm-reply-row">
+              <span class="cm-avatar-fb" aria-hidden="true">f</span>
+              <div class="cm-reply-box">
+                <span class="cm-reply-label">Auto-reply</span>
+                <span class="cm-reply-text">Glad it helped — more tutorials on the way!</span>
+              </div>
+            </div>
+            <div class="cm-meta">
+              <span><span class="cyan-ico">👍</span> Liked &amp; Replied</span>
+              <span><span class="violet-ico">✦</span> Hindi / Hinglish / EN</span>
+            </div>
+          </div>
+
+          <div class="cm-card" data-card-mode="keyword">
+            <span class="cm-mode-badge">Rule · Keyword + Caption</span>
+            <div class="cm-comment-row">
+              <span class="cm-avatar-fb" aria-hidden="true">f</span>
+              <div class="cm-bubble">Can I find the link or price for this?</div>
+            </div>
+            <div class="cm-reply-row">
+              <span class="cm-avatar-fb" aria-hidden="true">f</span>
+              <div class="cm-reply-box">
+                <span class="cm-reply-label">Rule Match ("link|price")</span>
+                <span class="cm-reply-text">Yes! Full details and the direct link are pinned right inside the reel caption.</span>
+              </div>
+            </div>
+            <div class="cm-meta">
+              <span><span class="cyan-ico">👍</span> Liked &amp; Replied</span>
+              <span><span class="violet-ico">✦</span> Zero API Cost</span>
+            </div>
+          </div>
+
+          <div class="cm-card" data-card-mode="guard">
+            <span class="cm-mode-badge">Guard · Skip Condition</span>
+            <div class="cm-comment-row">
+              <span class="cm-avatar-fb" aria-hidden="true">f</span>
+              <div class="cm-bubble">Not happy with shipping delays here...</div>
+            </div>
+            <div class="cm-reply-row">
+              <span class="cm-avatar-fb" aria-hidden="true">✓</span>
+              <div class="cm-reply-box">
+                <span class="cm-reply-label">Schema Decision: Skip</span>
+                <span class="cm-reply-text">Negative feedback detected — safely left unliked &amp; un-replied for manual review.</span>
+              </div>
+            </div>
+            <div class="cm-meta">
+              <span><span class="cyan-ico">🛡</span> Brand Safe</span>
+              <span><span class="violet-ico">✦</span> Logged to CSV</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-status-bar" id="studioStatus" aria-live="polite">
+          <span>PIPELINE ROUTE: Skip Check → Keyword Map → Caption-Aware AI Batch → Fallback Pool</span>
+          <span class="cyan-ico">DELAY: 5s–12s HUMAN JITTER</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= OVERVIEW (#aim: Scroll Word-Reveal + Stage 1 Particle Bubble) ======================= -->
+  <section id="aim">
+    <div class="wrap">
+      <div class="editorial-split">
+        <div class="editorial-body">
+          <div class="eyebrow" data-scramble>01 // BUILT FOR REAL CREATORS</div>
+          <h2 class="word-reveal" data-word-reveal>Keep comment sections alive without living in them.</h2>
+          <p class="editorial-lead reveal">Reels pull in far more comments than anyone can manually reply to. FB Comment Assist
+            runs beside Facebook in Chrome's Side Panel — continuously, naturally, and locally.</p>
+
+          <ul class="spec-list" data-stagger="110" data-stagger-base="60">
+            <li class="spec-row" data-reveal>
+              <span class="spec-num">01</span>
+              <div>
+                <strong>Native Chrome Side Panel</strong>
+                <span>Simulates real clicks and human-paced typing in your active tab — no Graph API or app
+                  review.</span>
+              </div>
+            </li>
+            <li class="spec-row" data-reveal>
+              <span class="spec-num">02</span>
+              <div>
+                <strong>Caption-Aware AI Context</strong>
+                <span>Reads the post or reel caption before replying so links, pricing, and details stay
+                  accurate.</span>
+              </div>
+            </li>
+            <li class="spec-row" data-reveal>
+              <span class="spec-num">03</span>
+              <div>
+                <strong>Total Control &amp; Multi-Provider</strong>
+                <span>Supports Groq, OpenAI, Gemini, OpenAI-compatible APIs, or 100% local fallback &amp; keyword
+                  rules.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="anim-stage" data-stage="1" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXECUTION PIPELINE (#how-it-works + Stage 2 Gears) ======================= -->
+  <section id="how-it-works">
+    <div class="wrap">
+      <div class="editorial-split alt">
+        <div class="anim-stage" data-stage="2" aria-hidden="true"></div>
+
+        <div class="editorial-body">
+          <div class="eyebrow" data-scramble>02 // EXECUTION PIPELINE</div>
+          <h2 class="reveal">One clean pass through <em class="serif-em">every reel.</em></h2>
+          <p class="editorial-lead reveal">Dual-signal detection paired with safe filter refreshing handles every comment
+            thread reliably from start to finish. Click any stage below to inspect its trace.</p>
+
+          <div class="pipeline-rail" role="tablist" aria-label="Pipeline step inspector">
+            <button type="button" class="pipe-step is-active" data-pipe="0">
+              <span class="pipe-idx">01 · Check twice</span>
+              <p>Filter control and comments agree before skipping any empty reel.</p>
+            </button>
+            <button type="button" class="pipe-step" data-pipe="1">
+              <span class="pipe-idx">02 · Apply &amp; wait</span>
+              <p>Re-selects your chosen sort safely and waits for comments to render.</p>
+            </button>
+            <button type="button" class="pipe-step" data-pipe="2">
+              <span class="pipe-idx">03 · Route comment</span>
+              <p>Evaluates skip rules first, keyword matches next, then batches AI.</p>
+            </button>
+            <button type="button" class="pipe-step" data-pipe="3">
+              <span class="pipe-idx">04 · Act &amp; advance</span>
+              <p>Likes and replies together, then advances cleanly to the next reel.</p>
+            </button>
+          </div>
+
+          <div class="console-card liquid-glass">
+            <div class="console-head">
+              <span>ACTIVITY LOG · LIVE STREAM</span>
+              <span class="console-status">SIDE PANEL</span>
+            </div>
+            <div class="console-body" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CAPABILITIES (#capabilities + Infinite Marquee + Stage 3 Shield) ======================= -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="editorial-split">
+        <div class="editorial-body">
+          <div class="eyebrow" data-scramble>03 // CAPABILITIES</div>
+          <h2 class="reveal">Full control from one <em class="serif-em">Side Panel.</em></h2>
+          <p class="editorial-lead reveal">Configure reply pools, sentiment guardrails, diagnostics, and run automation safely
+            with verified illustrated steps.</p>
+
+          <div class="cap-index">
+            <a href="how-to-use.html#step1-replies" class="cap-link">
+              <span class="cap-title">Default Replies &amp; Signature</span>
+              <span class="cap-sub">Up to 10 random fallbacks + local signature</span>
+            </a>
+            <a href="how-to-use.html#ai-settings" class="cap-link">
+              <span class="cap-title">AI-Generated Replies</span>
+              <span class="cap-sub">Tone, Hinglish/Hindi/English match &amp; Preview</span>
+            </a>
+            <a href="how-to-use.html#advanced-settings" class="cap-link">
+              <span class="cap-title">Guaranteed Sentiment Skip</span>
+              <span class="cap-sub">Schema-enforced protection on negative posts</span>
+            </a>
+            <a href="how-to-use.html#getting-started" class="cap-link">
+              <span class="cap-title">One-Time Risk Disclaimer</span>
+              <span class="cap-sub">Clear confirmation once per device</span>
+            </a>
+            <a href="how-to-use.html#health-check" class="cap-link">
+              <span class="cap-title">7-Point Health Check</span>
+              <span class="cap-sub">Read-only DOM diagnostic before any run</span>
+            </a>
+            <a href="how-to-use.html#step3-run" class="cap-link">
+              <span class="cap-title">Live Run Controls &amp; CSV</span>
+              <span class="cap-sub">Pause, Skip, Rerun, desktop alerts &amp; export</span>
+            </a>
+          </div>
+
+          <a href="features.html" class="editorial-more">Explore all 32 features →</a>
+        </div>
+
+        <div class="anim-stage" data-stage="3" aria-hidden="true"></div>
+      </div>
+
+      <div class="marq" aria-label="Supported engines and guardrails">
+        <div class="marq-track">
+          <span class="marq-item"><span class="marq-dot"></span>CHROME MV3 SIDE PANEL</span>
+          <span class="marq-item"><span class="marq-dot"></span>GROQ · OPENAI · GEMINI</span>
+          <span class="marq-item"><span class="marq-dot"></span>DUAL-SIGNAL SORT VERIFICATION</span>
+          <span class="marq-item"><span class="marq-dot"></span>SCHEMA-ENFORCED SENTIMENT SKIP</span>
+          <span class="marq-item"><span class="marq-dot"></span>DRY RUN SIMULATION MODE</span>
+          <span class="marq-item"><span class="marq-dot"></span>7-POINT PRE-FLIGHT HEALTH CHECK</span>
+          <span class="marq-item"><span class="marq-dot"></span>GAUSSIAN HUMAN-PACED TYPING</span>
+          <span class="marq-item"><span class="marq-dot"></span>1-CLICK CSV AUDIT EXPORT</span>
+          <span class="marq-item"><span class="marq-dot"></span>CHROME MV3 SIDE PANEL</span>
+          <span class="marq-item"><span class="marq-dot"></span>GROQ · OPENAI · GEMINI</span>
+          <span class="marq-item"><span class="marq-dot"></span>DUAL-SIGNAL SORT VERIFICATION</span>
+          <span class="marq-item"><span class="marq-dot"></span>SCHEMA-ENFORCED SENTIMENT SKIP</span>
+          <span class="marq-item"><span class="marq-dot"></span>DRY RUN SIMULATION MODE</span>
+          <span class="marq-item"><span class="marq-dot"></span>7-POINT PRE-FLIGHT HEALTH CHECK</span>
+          <span class="marq-item"><span class="marq-dot"></span>GAUSSIAN HUMAN-PACED TYPING</span>
+          <span class="marq-item"><span class="marq-dot"></span>1-CLICK CSV AUDIT EXPORT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CTA BANNER (Spinning Accent Ring + Stage 4 Wave Horizon) ======================= -->
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-minimal ring-spin reveal">
+        <div>
+          <h2>Ready to put replies on <em class="serif-em">autopilot?</em></h2>
+          <p>Follow the 3-step illustrated wizard with Health Check diagnostics and Dry Run safety.</p>
+        </div>
+        <div class="cta-actions">
+          <div class="magnet" data-padding="55" data-strength="4">
+            <a href="how-to-use.html#getting-started" class="btn-roll">
+              <span class="btn-roll__text">
+                <span class="btn-roll__label">Open How to Use</span>
+                <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Open How to Use</span>
+              </span>
+              <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">→</span></span>
+            </a>
+          </div>
+          <button type="button" class="btn-ghost" id="openSetupModal">Quick Setup Guide ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+            <span>FB Comment Assist</span>
+          </a>
+          <p class="footer-brand-desc">Smart Chrome Side Panel extension for automating likes and context-aware AI
+            replies on Facebook Reels and Posts.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="how-to-use.html">How to Use</a>
+          <a href="features.html">Features</a>
+          <a href="developer.html">Developer Docs</a>
+          <a href="troubleshooting.html">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Wizard Steps</h4>
+          <a href="how-to-use.html#getting-started">Getting Started</a>
+          <a href="how-to-use.html#step1-replies">Step 1 — Replies</a>
+          <a href="how-to-use.html#step2-filter">Step 2 — Filter &amp; Rules</a>
+          <a href="how-to-use.html#step3-run">Step 3 — Run Settings</a>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <a href="developer.html#architecture">System Overview</a>
+          <a href="developer.html#dual-signal">Dual-Signal Logic</a>
+          <a href="developer.html#schema">Schema Control</a>
+          <a href="troubleshooting.html#reload">Common Fixes</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>FB Comment Assist — created by Tapendu Pal.</span>
+        <span>100% browser-local execution · No external server required.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= QUICK SETUP GUIDE MODAL ======================= -->
+  <div class="modal-backdrop" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeSetupModal" aria-label="Close modal">×</button>
+      <div class="eyebrow">Quick Setup Walkthrough</div>
+      <h2 id="setupModalTitle" style="font-size:25px; margin-bottom:6px;">Get up and running in 4 steps</h2>
+      <p style="color:var(--text-dim); font-size:14.5px;">Everything runs locally inside Chrome's Side Panel right next
+        to your Facebook tab.</p>
+
+      <div class="setup-steps-list">
+        <div class="setup-step-item">
+          <div class="setup-step-num">1</div>
+          <div>
+            <strong style="display:block; margin-bottom:2px;">Load unpacked in Chrome</strong>
+            <span style="font-size:13.5px; color:var(--text-dim);">Open <code class="mono">chrome://extensions</code>,
+              enable Developer Mode, click <strong>Load unpacked</strong>, and pin FCA to your toolbar.</span>
+          </div>
+        </div>
+        <div class="setup-step-item">
+          <div class="setup-step-num">2</div>
+          <div>
+            <strong style="display:block; margin-bottom:2px;">Open a Facebook Reel or Post</strong>
+            <span style="font-size:13.5px; color:var(--text-dim);">Keep its comment section visible, then open the Side
+              Panel and run the 1-click <strong>Health Check</strong>.</span>
+          </div>
+        </div>
+        <div class="setup-step-item">
+          <div class="setup-step-num">3</div>
+          <div>
+            <strong style="display:block; margin-bottom:2px;">Configure Replies, Filter &amp; Optional AI</strong>
+            <span style="font-size:13.5px; color:var(--text-dim);">Add your fallback reply pool, keyword rules, skip
+              condition, or connect Groq / OpenAI / Gemini in <strong>API Setup</strong>.</span>
+          </div>
+        </div>
+        <div class="setup-step-item">
+          <div class="setup-step-num">4</div>
+          <div>
+            <strong style="display:block; margin-bottom:2px;">Test with Dry Run, then Start</strong>
+            <span style="font-size:13.5px; color:var(--text-dim);">Enable <strong>Dry run</strong> on your first pass to
+              preview every decision in the Activity Log before posting live.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="how-to-use.html#getting-started" class="btn btn-primary" style="flex:1;">Open Full User Manual →</a>
+        <a href="troubleshooting.html" class="btn btn-secondary">Troubleshooting</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger for crisp DOM scroll synchronization -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/aurora-particles.js?v=23" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

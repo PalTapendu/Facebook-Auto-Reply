@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features — FB Comment Assist</title>
+  <meta name="description"
+    content="Complete feature matrix of FB Comment Assist — Reply Logic, AI-Generated Replies, Run Control, Monitoring, and Safety.">
+  <meta name="theme-color" content="#EFEDE6">
+  <meta property="og:title" content="Features — FB Comment Assist">
+  <meta property="og:description" content="Complete feature matrix of FB Comment Assist — Reply Logic, AI-Generated Replies, Run Control, and Safety.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.appear,.line-inner,.reveal,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;}</style></noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+          <span>FB Comment Assist</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" aria-expanded="false">How to Use <span class="chev"></span></button>
+            <div class="mega-menu">
+              <a class="mega-item" href="how-to-use.html#getting-started"><span
+                  class="mega-item-icon">▸</span><span><span class="mega-item-title">Getting Started</span><span
+                    class="mega-item-desc">Install, risk disclaimer, first run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#top-bar"><span class="mega-item-icon">⛭</span><span><span
+                    class="mega-item-title">Top Bar</span><span class="mega-item-desc">Background mode, API Setup,
+                    Health Check, theme</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step1-replies"><span class="mega-item-icon">1</span><span><span
+                    class="mega-item-title">Step 1 — Replies</span><span class="mega-item-desc">Default replies,
+                    signature, keyword rules, reel scope</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step2-filter"><span class="mega-item-icon">2</span><span><span
+                    class="mega-item-title">Step 2 — Filter &amp; Rules</span><span class="mega-item-desc">Comment
+                    filter, skip condition, action type</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step3-run"><span class="mega-item-icon">3</span><span><span
+                    class="mega-item-title">Step 3 — Run Settings</span><span class="mega-item-desc">Action limit,
+                    delay, live run controls</span></span></a>
+              <a class="mega-item" href="how-to-use.html#ai-settings"><span class="mega-item-icon">✦</span><span><span
+                    class="mega-item-title">Connect AI Provider</span><span class="mega-item-desc">API key, Reply Type,
+                    Advanced settings, Preview</span></span></a>
+              <a class="mega-item" href="how-to-use.html#health-check"><span class="mega-item-icon">✓</span><span><span
+                    class="mega-item-title">Health Check</span><span class="mega-item-desc">Verify the page before you
+                    commit to a run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#activity-log"><span class="mega-item-icon">☰</span><span><span
+                    class="mega-item-title">Activity Log &amp; History</span><span class="mega-item-desc">Reading a run,
+                    notifications, CSV export</span></span></a>
+            </div>
+          </div>
+          <a href="features.html" class="nav-link active">Features</a>
+          <a href="developer.html" class="nav-link">Developer Docs</a>
+          <a href="troubleshooting.html" class="nav-link">Troubleshooting</a>
+        </nav>
+        <a href="how-to-use.html#getting-started" class="btn-roll btn-roll--sm header-cta">
+          <span class="btn-roll__text">
+            <span class="btn-roll__label">Get Started</span>
+            <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Get Started</span>
+          </span>
+          <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">↗</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow appear" style="--d:40ms" data-scramble>Feature Matrix</div>
+      <h1><span class="line-mask"><span class="line-inner" style="--d:110ms">Every capability, <em class="hero-em">in
+              one place.</em></span></span></h1>
+      <p class="appear" style="--d:220ms">Organized to match the Chrome Side Panel workflow — reply logic, AI
+        generation, run controls, and built-in safety checks.</p>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="wrap">
+      <!-- Interactive Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter features by category">
+          <button type="button" class="filter-tab active" data-filter="all">All (32)</button>
+          <button type="button" class="filter-tab" data-filter="reply">Reply Logic</button>
+          <button type="button" class="filter-tab" data-filter="ai">AI Replies</button>
+          <button type="button" class="filter-tab" data-filter="run">Run Control</button>
+          <button type="button" class="filter-tab" data-filter="safety">Safety &amp; Reliability</button>
+        </div>
+        <input type="search" class="filter-search" id="featureSearch"
+          placeholder="Search features (e.g. CSV, Hindi, Dry run)..." aria-label="Search features">
+      </div>
+
+      <div class="feat-group" data-category="reply" style="margin-bottom:36px;">
+        <h2 class="feat-group-title">Reply Logic</h2>
+        <div class="feat-list">
+          <div class="feat-row">
+            <div class="feat-icon">✎</div>
+            <div>
+              <div class="feat-title">Default Replies</div>
+              <div class="feat-desc">Up to 10 fallback replies, picked at random when nothing else matches.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">✒</div>
+            <div>
+              <div class="feat-title">Signature</div>
+              <div class="feat-desc">Appended locally to every reply on a new line — never sent to the AI.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▸</div>
+            <div>
+              <div class="feat-title">Keyword Rules</div>
+              <div class="feat-desc">Comma-separated keywords mapped to a fixed reply, checked before AI and always
+                taking priority.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">⏭</div>
+            <div>
+              <div class="feat-title">Skip Condition</div>
+              <div class="feat-desc">Skip already-liked, already-replied, either, or process everything.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">⚡</div>
+            <div>
+              <div class="feat-title">Action Type</div>
+              <div class="feat-desc">Like only, reply only, or both — always applied together in the same step.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▤</div>
+            <div>
+              <div class="feat-title">Reel Scope</div>
+              <div class="feat-desc">Cover just this reel, 3 / 5 / 10 reels, a custom count, or all reels until none
+                remain.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-group" data-category="ai" style="margin-bottom:36px;">
+        <h2 class="feat-group-title">AI-Generated Replies</h2>
+        <div class="feat-list">
+          <div class="feat-row">
+            <div class="feat-icon">✦</div>
+            <div>
+              <div class="feat-title">4 Supported Providers</div>
+              <div class="feat-desc">Groq, OpenAI, Google Gemini, or any OpenAI-compatible custom endpoint.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▤</div>
+            <div>
+              <div class="feat-title">Batched Requests</div>
+              <div class="feat-desc">Comments are grouped into one request per configurable batch size (default 30).
+              </div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">☰</div>
+            <div>
+              <div class="feat-title">Caption-Aware Answers</div>
+              <div class="feat-desc">Genuine questions answered directly from the reel's own caption when possible, or
+                directed to DM.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">✧</div>
+            <div>
+              <div class="feat-title">Guaranteed Sentiment Skip</div>
+              <div class="feat-desc">Off means the AI is structurally unable to skip a negative comment — enforced in
+                the JSON response schema.</div>
+            </div><span class="feat-tag">Schema</span>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">◐</div>
+            <div>
+              <div class="feat-title">Reply Type Controls</div>
+              <div class="feat-desc">Tone, language matching (Hindi/Hinglish/English), length, emoji use,
+                personalization, and custom instructions.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▸</div>
+            <div>
+              <div class="feat-title">Editable Request Format</div>
+              <div class="feat-desc">View and directly edit the exact system prompt sent to the AI, or reset to defaults
+                anytime.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▶</div>
+            <div>
+              <div class="feat-title">Preview Sample Replies</div>
+              <div class="feat-desc">Test your configuration against typed sample comments, with full request &amp; JSON
+                response inspection.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">↻</div>
+            <div>
+              <div class="feat-title">Smart Failure Fallback</div>
+              <div class="feat-desc">Choose whether an API failure falls back to the default reply pool or safely stops
+                the automation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-group" data-category="run" style="margin-bottom:36px;">
+        <h2 class="feat-group-title">Run Control &amp; Monitoring</h2>
+        <div class="feat-list">
+          <div class="feat-row">
+            <div class="feat-icon">▣</div>
+            <div>
+              <div class="feat-title">Action Limits</div>
+              <div class="feat-desc">Per-reel or total caps, with quick-pick presets (10 / 20 / 50 / 100) or an
+                unlimited option.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">◷</div>
+            <div>
+              <div class="feat-title">Human-Scale Delay</div>
+              <div class="feat-desc">Randomized pacing between actions: Instant, Fast (3–5s), Normal (5–8s), Relaxed
+                (8–12s), or custom range.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">◎</div>
+            <div>
+              <div class="feat-title">Dry Run Mode</div>
+              <div class="feat-desc">Log every decision in real time with nothing actually liked or posted on Facebook.
+              </div>
+            </div><span class="feat-tag">Safe Test</span>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">‖</div>
+            <div>
+              <div class="feat-title">Pause / Resume</div>
+              <div class="feat-desc">Freezes mid-comment and resumes cleanly from exactly where it left off.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">⏭</div>
+            <div>
+              <div class="feat-title">Skip This Reel</div>
+              <div class="feat-desc">Abandon the current reel's remaining comments and jump to the next reel without
+                stopping the run.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">↻</div>
+            <div>
+              <div class="feat-title">One-Click Rerun</div>
+              <div class="feat-desc">Clear the Activity Log and restart with the same settings in one click.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▥</div>
+            <div>
+              <div class="feat-title">Live Per-Reel Progress</div>
+              <div class="feat-desc">"X / Y comments replied (this reel)" tracked live above the
+                Processed/Actioned/Skipped/Reels counters.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">✓</div>
+            <div>
+              <div class="feat-title">Health Check</div>
+              <div class="feat-desc">Read-only pre-flight check across 7 DOM signals, with one-click Re-check.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">☰</div>
+            <div>
+              <div class="feat-title">Activity Log</div>
+              <div class="feat-desc">Timestamped, newest-first stream of every action, skip, filter refresh, and AI
+                decision.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">▤</div>
+            <div>
+              <div class="feat-title">Run History + CSV Export</div>
+              <div class="feat-desc">Last 10 runs persisted automatically and exportable as a CSV spreadsheet.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">◍</div>
+            <div>
+              <div class="feat-title">Background Mode</div>
+              <div class="feat-desc">Keeps running at full speed while you use other tabs/apps, or auto-pauses when
+                Facebook goes out of view.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">☾</div>
+            <div>
+              <div class="feat-title">Dark / Light Theme</div>
+              <div class="feat-desc">One-click theme toggle inside the Side Panel, remembered across sessions.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">◈</div>
+            <div>
+              <div class="feat-title">Desktop Notifications</div>
+              <div class="feat-desc">Native Chrome notification summarizes Actioned, Skipped, Reels, and finish reason
+                when any run ends.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-group" data-category="safety" style="margin-bottom:28px;">
+        <h2 class="feat-group-title">Safety &amp; Reliability</h2>
+        <div class="feat-list">
+          <div class="feat-row">
+            <div class="feat-icon">!</div>
+            <div>
+              <div class="feat-title">One-Time Risk Disclaimer</div>
+              <div class="feat-desc">Clear explanation of simulated-click automation risk, checkbox-confirmed once
+                before the first run.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">⛭</div>
+            <div>
+              <div class="feat-title">Dual-Signal Reel Detection</div>
+              <div class="feat-desc">Both the comment filter control and comments themselves are checked independently
+                before skipping an empty reel.</div>
+            </div><span class="feat-tag">Dual Check</span>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">↻</div>
+            <div>
+              <div class="feat-title">Safe Filter Refresh</div>
+              <div class="feat-desc">Re-selects the exact same filter option to reload fresh comments cleanly without
+                changing your sort order.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">◔</div>
+            <div>
+              <div class="feat-title">Load-More Retry Polling</div>
+              <div class="feat-desc">Waits patiently for newly-navigated reels' comment panels to render instead of
+                skipping prematurely.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">⚠</div>
+            <div>
+              <div class="feat-title">Checkpoint / Block Detection</div>
+              <div class="feat-desc">Automatically halts immediately if Facebook displays a security checkpoint or
+                CAPTCHA mid-run.</div>
+            </div>
+          </div>
+          <div class="feat-row">
+            <div class="feat-icon">☐</div>
+            <div>
+              <div class="feat-title">XSS-Safe &amp; Scoped Permissions</div>
+              <div class="feat-desc">Comment text is escaped safely and host access is scoped strictly to Facebook +
+                your chosen AI provider.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="noFeatureMatch" class="callout callout-info" style="display:none;">
+        <span class="callout-icon">ⓘ</span>
+        <p>No features matched your search query. Try clearing the search box or switching back to "All".</p>
+      </div>
+
+      <div class="doc-pager">
+        <span style="color:var(--text-dim); font-size:14.5px;">Ready to configure your first automated pass?</span>
+        <a href="how-to-use.html#getting-started" class="btn btn-primary">Read Illustrated User Manual →</a>
+      </div>
+
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+            <span>FB Comment Assist</span>
+          </a>
+          <p class="footer-brand-desc">Smart Chrome Side Panel extension for automating likes and context-aware AI
+            replies on Facebook Reels and Posts.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="how-to-use.html">How to Use</a>
+          <a href="features.html">Features</a>
+          <a href="developer.html">Developer Docs</a>
+          <a href="troubleshooting.html">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Wizard Steps</h4>
+          <a href="how-to-use.html#getting-started">Getting Started</a>
+          <a href="how-to-use.html#step1-replies">Step 1 — Replies</a>
+          <a href="how-to-use.html#step2-filter">Step 2 — Filter &amp; Rules</a>
+          <a href="how-to-use.html#step3-run">Step 3 — Run Settings</a>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <a href="developer.html#architecture">System Overview</a>
+          <a href="developer.html#dual-signal">Dual-Signal Logic</a>
+          <a href="developer.html#schema">Schema Control</a>
+          <a href="troubleshooting.html#reload">Common Fixes</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>FB Comment Assist — created by Tapendu Pal.</span>
+        <a href="index.html" style="color:var(--cyan); font-weight:700;">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

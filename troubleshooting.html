@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting — FB Comment Assist</title>
+  <meta name="description"
+    content="Solutions for common setup issues, Health Check flags, AI toggle, reel navigation, and checkpoint pauses in FB Comment Assist.">
+  <meta name="theme-color" content="#EFEDE6">
+  <meta property="og:title" content="Troubleshooting — FB Comment Assist">
+  <meta property="og:description" content="Solutions for setup, Health Check, AI replies, and Facebook checkpoint pauses.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.appear,.line-inner,.reveal,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;}</style></noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+          <span>FB Comment Assist</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <div class="nav-dropdown">
+            <button type="button" aria-expanded="false">How to Use <span class="chev"></span></button>
+            <div class="mega-menu">
+              <a class="mega-item" href="how-to-use.html#getting-started"><span
+                  class="mega-item-icon">▸</span><span><span class="mega-item-title">Getting Started</span><span
+                    class="mega-item-desc">Install, risk disclaimer, first run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#top-bar"><span class="mega-item-icon">⛭</span><span><span
+                    class="mega-item-title">Top Bar</span><span class="mega-item-desc">Background mode, API Setup,
+                    Health Check, theme</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step1-replies"><span class="mega-item-icon">1</span><span><span
+                    class="mega-item-title">Step 1 — Replies</span><span class="mega-item-desc">Default replies,
+                    signature, keyword rules, reel scope</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step2-filter"><span class="mega-item-icon">2</span><span><span
+                    class="mega-item-title">Step 2 — Filter &amp; Rules</span><span class="mega-item-desc">Comment
+                    filter, skip condition, action type</span></span></a>
+              <a class="mega-item" href="how-to-use.html#step3-run"><span class="mega-item-icon">3</span><span><span
+                    class="mega-item-title">Step 3 — Run Settings</span><span class="mega-item-desc">Action limit,
+                    delay, live run controls</span></span></a>
+              <a class="mega-item" href="how-to-use.html#ai-settings"><span class="mega-item-icon">✦</span><span><span
+                    class="mega-item-title">Connect AI Provider</span><span class="mega-item-desc">API key, Reply Type,
+                    Advanced settings, Preview</span></span></a>
+              <a class="mega-item" href="how-to-use.html#health-check"><span class="mega-item-icon">✓</span><span><span
+                    class="mega-item-title">Health Check</span><span class="mega-item-desc">Verify the page before you
+                    commit to a run</span></span></a>
+              <a class="mega-item" href="how-to-use.html#activity-log"><span class="mega-item-icon">☰</span><span><span
+                    class="mega-item-title">Activity Log &amp; History</span><span class="mega-item-desc">Reading a run,
+                    notifications, CSV export</span></span></a>
+            </div>
+          </div>
+          <a href="features.html" class="nav-link">Features</a>
+          <a href="developer.html" class="nav-link">Developer Docs</a>
+          <a href="troubleshooting.html" class="nav-link active">Troubleshooting</a>
+        </nav>
+        <a href="how-to-use.html#getting-started" class="btn-roll btn-roll--sm header-cta">
+          <span class="btn-roll__text">
+            <span class="btn-roll__label">Get Started</span>
+            <span class="btn-roll__label btn-roll__label--clone" aria-hidden="true">Get Started</span>
+          </span>
+          <span class="btn-roll__ico" aria-hidden="true"><span class="btn-roll__arrow">↗</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <section class="page-hero with-border">
+    <div class="wrap">
+      <div class="eyebrow appear" style="--d:40ms" data-scramble>Support &amp; Diagnostics</div>
+      <h1><span class="line-mask"><span class="line-inner" style="--d:110ms">Troubleshooting &amp; <em
+              class="hero-em">Quick Fixes</em></span></span></h1>
+      <p class="appear" style="--d:220ms">Filter by symptom category or type any message from your Side Panel or
+        Activity Log to jump directly to the fix.</p>
+      <div class="filter-bar compact">
+        <div class="filter-tabs" role="tablist" aria-label="Filter troubleshooting issues">
+          <button type="button" class="filter-tab active" data-trouble-filter="all">All (9)</button>
+          <button type="button" class="filter-tab" data-trouble-filter="setup">Setup Issues</button>
+          <button type="button" class="filter-tab" data-trouble-filter="health">Health Check</button>
+          <button type="button" class="filter-tab" data-trouble-filter="run">During a Run</button>
+        </div>
+        <input type="search" class="filter-search" id="troubleSearch"
+          placeholder="Search error (e.g. Next card, AI, F5)..." aria-label="Search troubleshooting issues">
+      </div>
+    </div>
+  </section>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Troubleshooting Topics">
+      <button type="button" class="toc-toggle" aria-expanded="false"><span>Jump to topic</span><span>▾</span></button>
+      <div class="toc-links">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Setup Issues</div>
+          <a class="sidebar-link active" href="#reload">Start does nothing after loading</a>
+          <a class="sidebar-link" href="#not-facebook">"This tab isn't Facebook"</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">Health Check</div>
+          <a class="sidebar-link" href="#cant-check">"CAN'T CHECK" — can't reach the page</a>
+          <a class="sidebar-link" href="#health-check-mismatch">Red ✕ that isn't really a bug</a>
+        </div>
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">During a Run</div>
+          <a class="sidebar-link" href="#no-comments-found">"No comments found" every reel</a>
+          <a class="sidebar-link" href="#ai-off-silently">AI seems to work in testing, not in a run</a>
+          <a class="sidebar-link" href="#reel-nav-stuck">Reel navigation looks stuck</a>
+          <a class="sidebar-link" href="#skip-false-positive">Comments wrongly marked "already replied"</a>
+          <a class="sidebar-link" href="#checkpoint">Automation stopped itself mid-run</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="docs-content">
+
+      <div class="doc-section" id="reload" data-cat="setup">
+        <div class="doc-kicker">SETUP · 01</div>
+        <h2>Start does nothing right after loading the extension</h2>
+        <p class="doc-sub">You just loaded (or reloaded) the extension in <code class="mono">chrome://extensions</code>,
+          opened the side panel, clicked Start — and nothing happens.</p>
+        <h3>Why this happens</h3>
+        <p>The content script (<code class="mono">content.js</code>) is only injected into a Facebook tab when that tab
+          loads or reloads <em>after</em> the extension is active. If Facebook was already open before you
+          loaded/reloaded the extension, that tab is still out of sync with the side panel.</p>
+        <h3>How to fix it</h3>
+        <ol>
+          <li>Keep the Facebook tab open.</li>
+          <li>Refresh it (<strong>F5</strong> or Ctrl/Cmd+R).</li>
+          <li>Reopen the side panel and try Start again.</li>
+        </ol>
+        <div class="callout callout-info">
+          <span class="callout-icon">ⓘ</span>
+          <p>Rule of thumb: any time you load, reload, or update the extension itself, refresh every already-open
+            Facebook tab afterward before using the panel there.</p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="not-facebook" data-cat="setup">
+        <div class="doc-kicker">SETUP · 02</div>
+        <h2>"This tab isn't Facebook"</h2>
+        <p class="doc-sub">The wizard is grayed out with this message overlaid on top of it.</p>
+        <div class="shot-full">
+          <div class="shot-wrap" style="aspect-ratio:551/841;">
+            <img src="assets/img/not-facebook-warning.png" alt="This tab isn't Facebook warning" loading="lazy" decoding="async">
+          </div>
+          <div class="shot-full-cap">Shown whenever the active tab isn't a facebook.com tab.</div>
+        </div>
+        <h3>How to fix it</h3>
+        <p>Switch to (or open) a Facebook Reel or Post that has its comment section visible, then bring the side panel
+          back into focus.</p>
+      </div>
+
+      <div class="doc-section" id="cant-check" data-cat="health">
+        <div class="doc-kicker">HEALTH CHECK · 01</div>
+        <h2>"CAN'T CHECK — Could not reach the page"</h2>
+        <p class="doc-sub">Clicking Health Check (or Re-check) returns this instead of any of the seven checks.</p>
+        <div class="shot-full">
+          <div class="shot-wrap" style="aspect-ratio:551/846;">
+            <img src="assets/img/health-check-cant-reach.png" alt="Health Check — can't reach the page" loading="lazy" decoding="async">
+          </div>
+          <div class="shot-full-cap">Refresh the Facebook tab (F5) and click Re-check.</div>
+        </div>
+        <h3>Why this happens</h3>
+        <p>Same root cause as <a href="#reload" style="color:var(--cyan); font-weight:700;">"Start does nothing"</a>
+          above — the side panel can't get a response from the content script on the current tab.</p>
+        <h3>How to fix it</h3>
+        <p>Refresh the Facebook tab (F5), then click Health Check again.</p>
+      </div>
+
+      <div class="doc-section" id="health-check-mismatch" data-cat="health">
+        <div class="doc-kicker">HEALTH CHECK · 02</div>
+        <h2>A red ✕ that isn't actually a bug</h2>
+        <p class="doc-sub">Health Check reports something as not found — but you're fairly sure the extension itself is
+          working fine.</p>
+        <div class="step-figure">
+          <div class="shot-wrap" style="aspect-ratio:553/843;">
+            <img src="assets/img/health-check-mismatch.png" alt="Health Check showing several failures" loading="lazy" decoding="async">
+          </div>
+          <div class="step-figure-body">
+            <h4>This is often a description of the page, not an error</h4>
+            <p>Health Check reports exactly what it can find <strong>at the moment you click it</strong>. If the
+              currently-open reel genuinely has zero visible comments right then, "Comments detected on this page"
+              correctly shows ✕ — that's accurate reporting, not a locator failure.</p>
+          </div>
+        </div>
+        <h3>How to tell the difference</h3>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>What it means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>The reel really has no comments right now</strong></td>
+              <td>Expected ✕. Switch to a reel/post that has visible comments and re-check.</td>
+            </tr>
+            <tr>
+              <td><strong>The reel visibly has comments, but Health Check still says ✕</strong></td>
+              <td>Worth investigating — points at a real locator mismatch.</td>
+            </tr>
+            <tr>
+              <td><strong>Every check fails at once</strong></td>
+              <td>More likely a connection issue (see "Can't reach the page") than a real per-field mismatch.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠</span>
+          <p>Not every ✕ means the same thing every time. Always confirm what's actually on the page before assuming a
+            red result is a bug.</p>
+        </div>
+      </div>
+
+      <div class="doc-section" id="no-comments-found" data-cat="run">
+        <div class="doc-kicker">DURING A RUN · 01</div>
+        <h2>"No comments found" on every reel</h2>
+        <p class="doc-sub">The Activity Log shows every reel being written off as empty, one after another.</p>
+        <div class="code-block">
+          <div class="code-head"><span>Activity Log</span><span>example</span></div>
+          <pre><code>Reel #1: no comment filter option found and no comments detected — this reel most likely has none. Moving on.
+Clicked the "Next card" (down arrow) button — waiting for the next reel to load...
+Moved to the next reel.
+Reel #2: no comment filter option found and no comments detected — this reel most likely has none. Moving on.</code></pre>
+        </div>
+        <p>This specific message only appears when <strong>both</strong> the filter check and a direct comments check
+          agree there are no visible comments. If you can visibly see comments on those reels yourself, run <a
+            href="how-to-use.html#health-check" style="color:var(--cyan); font-weight:700;">Health Check</a> on one
+          directly; if it still reports no comments when comments are clearly visible, the Facebook page structure may
+          have shifted.</p>
+      </div>
+
+      <div class="doc-section" id="ai-off-silently" data-cat="run">
+        <div class="doc-kicker">DURING A RUN · 02</div>
+        <h2>AI seems to work when testing, but not in a real run</h2>
+        <p class="doc-sub">Connect API succeeds, Preview generates real AI text — but the Activity Log for an actual run
+          shows <code class="mono">AI replies: off</code>.</p>
+        <h3>Why this happens</h3>
+        <p>"Enable AI-generated replies" is a separate master checkbox inside <strong>API Setup</strong>.</p>
+        <h3>How to fix it</h3>
+        <p>Running a successful Connect API test or Preview automatically checks it for you, and clicking Start will
+          also prompt you if a saved API key exists while AI is still turned off. Open <strong>API Setup</strong> and
+          confirm the checkbox is enabled before starting.</p>
+      </div>
+
+      <div class="doc-section" id="reel-nav-stuck" data-cat="run">
+        <div class="doc-kicker">DURING A RUN · 03</div>
+        <h2>Reel navigation looks stuck or going backwards</h2>
+        <p class="doc-sub">The log repeats reel numbers, or comments only ever seem to get processed on the very first
+          reel.</p>
+        <div class="code-block">
+          <div class="code-head"><span>Activity Log</span><span>what to look for</span></div>
+          <pre><code>Clicked the "Next card" (down arrow) button — waiting for the next reel to load...
+Moved to the next reel.                              <span class="tok-cm">← navigation worked</span>
+
+Clicked the "Next card" (down arrow) button — waiting for the next reel to load...
+⚠️ Still looks like the same reel after clicking 'Next card'...   <span class="tok-cm">← it didn't</span></code></pre>
+        </div>
+        <p>If you consistently see the ⚠️ warning, refresh the Facebook tab first (see "Start does nothing" above) — a
+          stale content-script connection is the most common cause.</p>
+      </div>
+
+      <div class="doc-section" id="skip-false-positive" data-cat="run">
+        <div class="doc-kicker">DURING A RUN · 04</div>
+        <h2>Comments wrongly marked "already replied"</h2>
+        <p class="doc-sub">A batch of comments you can see haven't been touched yet all get skipped as matching your
+          skip condition.</p>
+        <h3>How to verify</h3>
+        <p>The extension re-selects your exact chosen comment filter (such as <code class="mono">Newest</code>) to
+          ensure fresh comments load without switching away to older threads. Check the Activity Log for a line reading
+          <code class="mono">Refreshed comments by re-selecting "Newest"</code> before the affected batch; if comments
+          remain stale, refresh the Facebook tab (<strong>F5</strong>) and run Health Check.
+        </p>
+      </div>
+
+      <div class="doc-section" id="checkpoint" data-cat="run">
+        <div class="doc-kicker">DURING A RUN · 05</div>
+        <h2>The automation stopped itself mid-run</h2>
+        <p class="doc-sub">A run ends on its own with a message about a checkpoint, CAPTCHA, or a security check.</p>
+        <h3>Why this happens</h3>
+        <p>The extension actively watches for signs Facebook has shown a security checkpoint or CAPTCHA, and halts
+          immediately rather than continuing to interact with a page in that state.</p>
+        <h3>How to fix it</h3>
+        <ol>
+          <li>Switch to the Facebook tab and resolve whatever Facebook is asking for.</li>
+          <li>Once you're back to a normal Reel/Post view, return to the side panel and start again.</li>
+        </ol>
+        <p>If this happens repeatedly on the same account, a longer delay range (Relaxed, or a wide custom range) in
+          Step 3 reduces how "automated" the activity pattern looks.</p>
+      </div>
+
+      <div id="noTroubleMatch" class="callout callout-info" style="display:none;">
+        <span class="callout-icon">ⓘ</span>
+        <p>No troubleshooting topics matched your filter. Try clearing the search box or switching back to "All (9)".
+        </p>
+      </div>
+
+      <div class="doc-pager">
+        <a href="how-to-use.html#health-check" class="btn btn-secondary">← Review Health Check Guide</a>
+        <a href="features.html" class="btn btn-primary">Explore All Features →</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/img/favicon.svg" alt="FB Comment Assist logo" class="brand-logo-img">
+            <span>FB Comment Assist</span>
+          </a>
+          <p class="footer-brand-desc">Smart Chrome Side Panel extension for automating likes and context-aware AI
+            replies on Facebook Reels and Posts.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="how-to-use.html">How to Use</a>
+          <a href="features.html">Features</a>
+          <a href="developer.html">Developer Docs</a>
+          <a href="troubleshooting.html">Troubleshooting</a>
+        </div>
+        <div class="footer-col">
+          <h4>Wizard Steps</h4>
+          <a href="how-to-use.html#getting-started">Getting Started</a>
+          <a href="how-to-use.html#step1-replies">Step 1 — Replies</a>
+          <a href="how-to-use.html#step2-filter">Step 2 — Filter &amp; Rules</a>
+          <a href="how-to-use.html#step3-run">Step 3 — Run Settings</a>
+        </div>
+        <div class="footer-col">
+          <h4>Architecture</h4>
+          <a href="developer.html#architecture">System Overview</a>
+          <a href="developer.html#dual-signal">Dual-Signal Logic</a>
+          <a href="developer.html#schema">Schema Control</a>
+          <a href="troubleshooting.html#reload">Common Fixes</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>FB Comment Assist — created by Tapendu Pal.</span>
+        <a href="index.html" style="color:var(--cyan); font-weight:700;">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Zoom Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot Zoom View">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="closeLightbox" aria-label="Close zoom">×</button>
+      <div class="lightbox-img-wrap" id="lightboxWrap"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

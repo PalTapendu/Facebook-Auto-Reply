@@ -1,0 +1,16 @@
+{
+  "name": "FB Comment Assist",
+  "short_name": "FB Comment Assist",
+  "description": "Chrome Side Panel extension that automates liking and replying to Facebook Reel and Post comments locally.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#EFEDE6",
+  "theme_color": "#EFEDE6",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
